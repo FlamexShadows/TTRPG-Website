@@ -247,7 +247,7 @@
           <span class="sh-tile-meta">${s.items.length} items${range(s) ? ` · ${esc(range(s))}` : ''}</span>
         </a>`).join('')}
       </div>
-      <p class="sh-note">Prices and descriptions come from the <a href="https://docs.google.com/spreadsheets/d/1rRpI9rE2s8JoGJAy7q9ke17nCecQUnDwkTuSyR9ce88/edit#gid=0" target="_blank" rel="noopener">Shops sheet</a>. Your GM sets final prices.</p>`, 'hub');
+      <p class="sh-note">Your GM sets final prices.</p>`, 'hub');
     const q = document.getElementById('sh-q');
     const res = document.getElementById('sh-results');
     const tiles = document.getElementById('sh-tiles');
