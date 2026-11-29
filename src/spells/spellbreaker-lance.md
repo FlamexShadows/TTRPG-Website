@@ -9,4 +9,4 @@ requirements: "Words of Power"
 duration: "Instant"
 concentration: "No"
 ---
-The caster hurls a lance of condensed magic at a creature within range. The caster makes an attack roll. On a hit the target takes 6d8 magic damage. If the target is concentrating on a spell, its concentration check against this damage is made at a -5.
+The caster hurls a lance of condensed magic at a creature within range. The caster makes an attack roll. On a hit the target takes 12d10 magic damage. If the target is concentrating on an effect, its concentration check against this damage is made at a -5.

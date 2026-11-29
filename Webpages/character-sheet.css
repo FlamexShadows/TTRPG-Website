@@ -737,7 +737,7 @@ a.cs-btn { text-decoration: none; }
 /* ---------- character builder ---------- */
 #cs-app.cs-building > .cs-wrap:not(.cs-builder), #cs-app.cs-building > .cs-dice-fab, #cs-app.cs-building > .cs-rolls { display: none !important; }
 .cs-builder { gap: 16px; }
-.cs-b-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cs-b-head { padding-right: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .cs-b-title { font-family: var(--cs-display); font-size: clamp(1.3rem, 3vw, 1.75rem); color: var(--cs-red); margin: 0; letter-spacing: 0.04em; }
 .cs-b-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .cs-b-stepbtn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 5px; border: 1px solid var(--cs-input-border); border-radius: 999px;
@@ -801,6 +801,12 @@ a.cs-btn { text-decoration: none; }
 .cs-b-statrow i { font-style: normal; color: var(--cs-ink-3); font-size: 0.9rem; }
 .cs-b-warn { margin: 0; color: var(--cs-bad); }
 .cs-b-start { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; padding: 20px 0; max-width: 62ch; }
+.cs-btn.cs-levelup-ready { border-color: var(--cs-gold-hi); box-shadow: 0 0 0 2px var(--cs-gold); font-weight: 700; }
+.cs-b-toolrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 4px 0; }
+.cs-b-toolrow input { flex: 1; min-width: 160px; }
+.cs-b-toolrow > b, .cs-b-toolrow select { min-width: 180px; max-width: 320px; }
+.cs-b-multi summary { cursor: pointer; font-family: var(--cs-display); color: var(--cs-red); padding: 6px 0; }
+.cs-b-pick small { color: var(--cs-ink-3); }
 .cs-b-big { font-size: 0.85rem; padding: 12px 22px; }
 @media (max-width: 760px) {
   .cs-b-shopcols { grid-template-columns: 1fr; }

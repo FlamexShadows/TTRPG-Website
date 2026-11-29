@@ -2,7 +2,7 @@
 name: "Riptide Serpent"
 range: "20 Meters"
 ap: "6"
-rank: "Major"
+rank: "Adept"
 school: "Hydromancy"
 subtype: "Water"
 requirements: "Words of Power, Sigils"

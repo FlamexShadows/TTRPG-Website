@@ -1471,6 +1471,8 @@
       </select></label>
     <div class="cs-tools">
       <button type="button" class="cs-btn" data-act="characters">All characters</button>
+      <button type="button" class="cs-btn" data-act="edit-char">Edit character</button>
+      <button type="button" class="cs-btn" data-act="level-up" id="cs-levelup">Level up</button>
       <button type="button" class="cs-btn cs-btn-red" data-act="new">Create character</button>
       <button type="button" class="cs-btn" data-act="new-blank">Blank sheet</button>
       <button type="button" class="cs-btn" data-act="dup">Duplicate</button>
@@ -2436,6 +2438,13 @@
     }
     $('#cs-warn').innerHTML = d.warnings.map(w => `<p>${esc(w)}</p>`).join('');
     $('#cs-example').hidden = !c.example;
+    const lu = $('#cs-levelup');
+    if (lu) {
+      const sum = d.cls.reduce((a, k) => a + k.level, 0), ready = sum > 0 && sum < d.level;
+      lu.classList.toggle('cs-levelup-ready', ready);
+      lu.title = ready ? 'You have the XP for another level.' : '';
+      lu.disabled = sum >= 25;
+    }
     saveSoon();
   }
   // Google Fonts families for each class theme. Classic uses the site fonts from styles.css.
@@ -2842,7 +2851,12 @@
   };
   const B_STEPS = [['who', 'Create character'], ['race', 'Race'], ['class', 'Class'], ['sub', 'Subclass'], ['stats', 'Statistics'], ['magic', 'Spells and maneuvers'], ['gear', 'Equipment'], ['review', 'Review']];
   const SMITH_ID = 'general-smithing';
+  // Edit and Level up reuse the builder on a saved character. See bApply for what they change.
+  const B_EDIT_STEPS = [['who', 'Details'], ['race', 'Race'], ['classes', 'Classes'], ['stats', 'Statistics'], ['skills', 'Skills and tools'], ['feats', 'Feats'], ['magic', 'Spells and maneuvers'], ['changes', 'Review']];
+  const B_LEVEL_STEPS = [['lvclass', 'Class'], ['stats', 'Statistics'], ['skills', 'Skills and tools'], ['feats', 'Feats'], ['magic', 'Spells and maneuvers'], ['changes', 'Review']];
   let B = null;
+  const bEditing = () => B.mode !== 'create';
+  const bSteps = () => (B.mode === 'edit' ? B_EDIT_STEPS : B.mode === 'level' ? B_LEVEL_STEPS : B_STEPS);
 
   function shopItems(id) {
     const sh = ((window.SPARKS_SHOPS && window.SPARKS_SHOPS.shops) || []).find(s => s.id === id);
@@ -2881,7 +2895,7 @@
   function newBuild(opts) {
     const stats = {}; STAT_KEYS.forEach(k => { stats[k] = ''; });
     const lvl = {}; STAT_KEYS.forEach(k => { lvl[k] = 0; });
-    return { step: opts && opts.landing ? 'start' : 'who', replaceId: (opts && opts.replaceId) || null,
+    return { mode: 'create', step: opts && opts.landing ? 'start' : 'who', replaceId: (opts && opts.replaceId) || null,
       name: '', player: '', alignment: '', deity: '', race: '', prevRace: '', raceChoice: {}, raceResist: '', adaptations: ['', ''], langChoice: ['', ''],
       cls: '', sub: '', profChoice: {}, method: 'array', assign: stats, custom: Object.fromEntries(STAT_KEYS.map(k => [k, 8])), lvl,
       spells: [], raceSpells: [], subSpells: [], maneuvers: [], allSchools: false, extraKind: false, cart: {}, wearArmor: '', wearShield: '', shop: 'smith', filter: '' };
@@ -2893,7 +2907,14 @@
     if (B.method === 'rolled') return B.assign[k] === '' || !B.rolls ? 8 : n(B.rolls[n(B.assign[k])]);
     return B.assign[k] === '' ? 8 : STAT_ARRAY[n(B.assign[k])];
   }
-  function bPoints() { return D.levels[0].points; }
+  function bPoints() { return D.levels[bLevel() - 1].points; }
+  function bLevel() { return bEditing() ? levelFromXp(n(B.xp)) : 1; }
+  // the classes being built, with their levels
+  function bClassList() {
+    const list = bEditing() ? B.classes : [{ name: B.cls, level: 1, sub: B.sub }];
+    return list.map(k => ({ name: k.name, level: clamp(n(k.level), 0, 25), sub: k.sub, cls: D.classes[k.name] })).filter(k => k.cls && k.level > 0);
+  }
+  function bSubGrant() { const k = bClassList().find(x => SUB_BONUS_SPELLS[x.sub]); return k ? SUB_BONUS_SPELLS[k.sub] : null; }
   function bSpent() { return STAT_KEYS.reduce((a, k) => a + n(B.lvl[k]), 0); }
   function bGold() { return START_GOLD - bCartTotal(); }
   function bCartLines() {
@@ -2906,7 +2927,7 @@
   function bCartTotal() { return bCartLines().reduce((a, l) => a + l.it.gp * l.qty, 0); }
   function bTierName(kind) {
     const tiers = kind === 'spell' ? D.spellTiers : D.maneuverTiers;
-    return tiers.filter(t => t.level <= 1).map(t => t.name);
+    return tiers.filter(t => t.level <= bLevel()).map(t => t.name);
   }
   function bSlots() {
     const cl = bClass();
@@ -2915,11 +2936,9 @@
     return { kind: cl.slotType, slots: cl.slots[0] + Math.max(0, d.slots.mem) };
   }
   function bGrantedSchools() {
-    const cl = bClass();
-    if (!cl) return [];
-    const text = [].concat(cl.prof || [], (cl.features || []).filter(f => f.level <= 1).map(f => f.text),
-      ((cl.subclasses || {})[B.sub] || []).filter(f => f.level <= 1).map(f => f.text)).join(' ').replace(/\bDemonlogy\b/gi, 'Demonology');
-    const subGrant = SUB_BONUS_SPELLS[B.sub];
+    const text = bClassList().map(k => [].concat(k.cls.prof || [], (k.cls.features || []).filter(f => f.level <= k.level).map(f => f.text),
+      ((k.cls.subclasses || {})[k.sub] || []).filter(f => f.level <= k.level).map(f => f.text)).join(' ')).join(' ').replace(/\bDemonlogy\b/gi, 'Demonology');
+    const subGrant = bSubGrant();
     const fromSub = subGrant ? subGrant.schools : [];
     return ALL_SCHOOLS.filter(s => fromSub.includes(s) || new RegExp('\\b' + s + '\\b', 'i').test(text));
   }
@@ -2965,6 +2984,7 @@
   }
   // the character the builder will hand to the sheet; light=true skips gear for previews
   function bChar(light) {
+    if (bEditing()) return bApply();
     const c = blankChar();
     c.name = B.name.trim(); c.player = B.player.trim(); c.alignment = B.alignment; c.deity = B.deity.trim();
     c.race = B.race; c.prevRace = B.prevRace; c.raceChoice = clone(B.raceChoice); c.raceResist = B.raceResist; c.adaptations = B.adaptations.slice();
@@ -3020,6 +3040,7 @@
 
   // which steps are done, and what blocks the Next button
   function bProblem(step) {
+    if (bEditing()) return bEditProblem(step);
     const r = bRace(), cl = bClass();
     switch (step) {
       case 'who': return B.name.trim() ? '' : 'Give your character a name.';
@@ -3065,6 +3086,9 @@
 
   function openBuilder(opts) {
     B = newBuild(opts);
+    showBuilder();
+  }
+  function showBuilder() {
     let box = $('#cs-builder');
     const root = document.getElementById('cs-app');
     if (!box) {
@@ -3079,6 +3103,242 @@
     box.hidden = false;
     bRender();
     window.scrollTo(0, 0);
+  }
+  // ---------------------------------------------------------------- edit and level up
+  function openEditor(mode) {
+    const c = char(), d = compute(c);
+    if (mode === 'level') {
+      const sum = d.cls.reduce((a, k) => a + k.level, 0);
+      if (!sum) { toast('Choose a class first. Edit character has a Classes step.', 'dmg'); return; }
+      if (sum >= 25) { toast('This character is already level 25.', 'dmg'); return; }
+      const need = D.levels[sum].xp;
+      if (n(c.xp) < need) {
+        modal('Level up early?', `<p>${esc(c.name || 'This character')} has ${n(c.xp).toLocaleString('en-US')} XP. Level ${sum + 1} needs ${need.toLocaleString('en-US')}.</p><p>Leveling up anyway, such as in a milestone game, sets XP to ${need.toLocaleString('en-US')} when you finish.</p>`,
+          [{ label: 'Level up anyway', cls: 'cs-btn-red', fn: () => { startEditor('level', need); } }, { label: 'Cancel' }]);
+        return;
+      }
+    }
+    startEditor(mode, n(c.xp));
+  }
+  function startEditor(mode, xp) {
+    const c = char(), start = clone(c);
+    B = newBuild();
+    Object.assign(B, { mode, id: c.id, start, xp, step: mode === 'level' ? 'lvclass' : 'who', method: 'custom', lvIdx: -1, lvKey: '',
+      name: c.name || '', player: c.player || '', alignment: c.alignment || '', deity: c.deity || '', race: c.race || '', prevRace: c.prevRace || '',
+      raceChoice: clone(c.raceChoice || {}), raceResist: c.raceResist || '', adaptations: [0, 1].map(i => (c.adaptations || [])[i] || ''),
+      classes: clone(c.classes), cls: c.classes[0].name || '', sub: c.classes[0].sub || '',
+      custom: Object.fromEntries(STAT_KEYS.map(k => [k, n(c.stats[k].base)])), lvl: Object.fromEntries(STAT_KEYS.map(k => [k, n(c.stats[k].lvl)])),
+      skills: clone(c.skills || {}), tools: clone(c.tools || []), feats: (c.feats || []).map((f, i) => ({ f: clone(f), from: i })) });
+    // languages and class proficiencies are plain lists on the sheet, so read the builder's picks back out of them
+    const r = bRace(), langs = splitTagList(c.languages);
+    if (r) {
+      const own = new Set(bRaceLangs(r).map(x => x.toLowerCase())), all = new Set((D.languages || []).map(x => x.toLowerCase()));
+      B.langChoice = langs.filter(x => !own.has(x.toLowerCase()) && all.has(x.toLowerCase())).slice(0, bLangChoiceCount(r));
+    }
+    while (B.langChoice.length < 2) B.langChoice.push('');
+    if (bClass()) {
+      const left = splitTagList(c.prof);
+      bClassProfSpec(B.cls).picks.forEach(p => {
+        const ok = p.kind === 'tool' ? D.tools : bWeaponOptions(p.kind).map(w => w.name);
+        const i = left.findIndex(x => ok.includes(x));
+        if (i >= 0) B.profChoice[p.key] = left.splice(i, 1)[0];
+      });
+    }
+    // spells: bonus picks carry a label in their notes. Names the game data does not know stay as they are.
+    const rg = RACE_BONUS_SPELLS[B.race], sg = bSubGrant();
+    const fits = (g, x, s) => g && String(x.notes || '').includes(g.label) && s[2] === g.tier && g.schools.includes(s[1]);
+    B.custom2 = { spells: [], maneuvers: [] };
+    (c.spells || []).forEach(x => {
+      const s = SPELL_BY_NAME[String(x.name || '').toLowerCase()];
+      if (!s) B.custom2.spells.push(clone(x));
+      else if (fits(rg, x, s)) B.raceSpells.push(s[0]);
+      else if (fits(sg, x, s)) B.subSpells.push(s[0]);
+      else B.spells.push(s[0]);
+    });
+    (c.maneuvers || []).forEach(x => {
+      const m = MAN_BY_NAME[String(x.name || '').toLowerCase()];
+      if (!m) B.custom2.maneuvers.push(clone(x)); else B.maneuvers.push(m[0]);
+    });
+    B.listAtStart = bLists();
+    B.snap = JSON.stringify(bDraft());
+    showBuilder();
+  }
+  // everything the player can change, for the discard question
+  function bDraft() {
+    return ['name', 'player', 'alignment', 'deity', 'race', 'prevRace', 'raceChoice', 'raceResist', 'adaptations', 'langChoice', 'classes', 'profChoice', 'custom', 'lvl', 'skills', 'tools', 'feats', 'spells', 'raceSpells', 'subSpells', 'maneuvers', 'custom2'].map(k => B[k]);
+  }
+  function bRaceLangs(r) { return splitTagList(r.languages).filter(x => !/languages?\s+of\s+choice/i.test(x)); }
+  // the languages and proficiencies the builder's current picks give
+  function bLists() {
+    const r = bRace(), cl = bClass();
+    const langs = r ? bRaceLangs(r).concat(B.langChoice.slice(0, bLangChoiceCount(r)).filter(Boolean)) : [];
+    const profs = [];
+    if (cl) { const spec = bClassProfSpec(B.cls); profs.push(...spec.fixed); spec.picks.forEach(p => { if (B.profChoice[p.key]) profs.push(B.profChoice[p.key]); }); }
+    if ((bEditing() ? B.classes[0].sub : B.sub) === "Nature's Sentinel") profs.push('Medium Armor', 'Skilled Weapons');
+    return { langs, profs };
+  }
+  // swap what the builder changed inside a comma list and leave the player's own entries alone
+  function bMergeList(text, was, now) {
+    const low = a => a.map(x => x.toLowerCase());
+    if (low(was).join('|') === low(now).join('|')) return text;
+    const gone = low(was).filter(x => !low(now).includes(x));
+    const list = splitTagList(text).filter(x => !gone.includes(x.toLowerCase()));
+    now.forEach(x => { if (!low(was).includes(x.toLowerCase()) && !low(list).includes(x.toLowerCase())) list.push(x); });
+    return list.join(', ');
+  }
+  // The saved character with the draft applied. It starts from what is stored right now, so purchases made
+  // in another tab survive, and it touches only the fields the builder has steps for.
+  function bApply() {
+    const c = clone(roster.chars[B.id] || B.start);
+    ['name', 'player', 'alignment', 'deity', 'race', 'prevRace', 'raceResist'].forEach(k => { c[k] = B.mode === 'edit' && k === 'name' ? B.name.trim() : B[k]; });
+    c.raceChoice = clone(B.raceChoice); c.adaptations = B.adaptations.slice();
+    c.classes = clone(B.classes);
+    c.xp = Math.max(n(c.xp), n(B.xp));
+    const now = bLists();
+    c.languages = bMergeList(c.languages, B.listAtStart ? B.listAtStart.langs : now.langs, now.langs);
+    c.prof = bMergeList(c.prof, B.listAtStart ? B.listAtStart.profs : now.profs, now.profs);
+    STAT_KEYS.forEach(k => { c.stats[k].base = n(B.custom[k]); c.stats[k].lvl = n(B.lvl[k]); });
+    c.skills = clone(B.skills); c.tools = clone(B.tools);
+    c.feats = B.feats.map(x => clone(x.f));
+    // choices made for a feat are saved by its position, so move them along with it
+    ['fxPick', 'fxOn'].forEach(key => {
+      const src = c[key] || {}, out = {};
+      Object.keys(src).forEach(id => {
+        const m = id.match(/^featcard\|(\d+)\|(.*)$/);
+        if (!m) { out[id] = src[id]; return; }
+        const to = B.feats.findIndex(x => x.from === n(m[1]));
+        if (to >= 0) out[`featcard|${to}|${m[2]}`] = src[id];
+      });
+      c[key] = out;
+    });
+    const rg = RACE_BONUS_SPELLS[B.race], sg = bSubGrant();
+    const bonus = (rg ? B.raceSpells : []).map(x => [x, rg.label]).concat((sg ? B.subSpells : []).map(x => [x, sg.label]));
+    c.spells = bKeep(c.spells || [], SPELL_BY_NAME, B.spells.concat(bonus.map(x => x[0])), B.custom2.spells,
+      s => ({ name: s[0], school: s[1], tier: s[2], href: s[3], notes: (bonus.find(x => x[0] === s[0]) || ['', ''])[1] }));
+    c.maneuvers = bKeep(c.maneuvers || [], MAN_BY_NAME, B.maneuvers, B.custom2.maneuvers, m => ({ name: m[0], tier: m[1], href: m[2], notes: '' }));
+    return c;
+  }
+  // keep known entries (with their notes and order), drop the unpicked ones, add the new ones
+  function bKeep(saved, byName, picked, custom, make) {
+    const want = picked.slice(), own = custom.map(x => JSON.stringify(x)), out = [];
+    saved.forEach(x => {
+      const s = byName[String(x.name || '').toLowerCase()];
+      if (!s) { const i = own.indexOf(JSON.stringify(x)); if (i >= 0) { own.splice(i, 1); out.push(x); } return; }
+      const i = want.indexOf(s[0]);
+      if (i >= 0) { want.splice(i, 1); out.push(x); }
+    });
+    want.forEach(nm => { const s = byName[nm.toLowerCase()]; if (s && !out.some(x => x.name === s[0])) out.push(make(s)); });
+    return out;
+  }
+  // level up never takes back what the character already had
+  function bFloor(key, k) { return B.mode === 'level' ? n(key === 'lvl' ? B.start.stats[k].lvl : (B.start[key] || {})[k]) : 0; }
+  function bRanksLeft() { const r = compute(bChar(true)).ranks; return r.total - r.spent; }
+  // open slots. Memory slots cover spells or maneuvers. Bonus spells from a race or subclass do not use slots,
+  // and neither do picks a feature grants to a class with no slots of that kind.
+  function bSlotUse() {
+    const d = compute(bChar(true));
+    const have = { spell: B.spells.length + B.custom2.spells.length, maneuver: B.maneuvers.length + B.custom2.maneuvers.length };
+    const over = k => (d.slots[k] ? Math.max(0, have[k] - d.slots[k]) : 0);
+    const left = k => d.slots[k] - have[k] + d.slots.mem - over(k === 'spell' ? 'maneuver' : 'spell');
+    return { d, have, left };
+  }
+  function bEditProblem(step) {
+    if (step === 'classes' && B.classes[0].name && B.classes[0].name === B.classes[1].name) return 'Class 1 and class 2 are the same. Pick a different class or raise its level instead.';
+    if (step === 'lvclass' && B.lvIdx < 0) return 'Pick the class that gains a level.';
+    return '';
+  }
+  // reminders never block saving
+  function bReminder(step) {
+    const d = compute(bChar(true));
+    const left = (have, total, what, verb) => (have < total ? `${total - have} ${what}${total - have === 1 ? '' : 's'} left to ${verb}.` : have > total ? `${have - total} ${what}${have - total === 1 ? '' : 's'} too many.` : '');
+    switch (step) {
+      case 'race': {
+        const src = raceInfo(bChar(true)).statSrc;
+        return src && src.choices.some((ch, i) => !B.raceChoice['c' + i]) ? 'Pick the stat for your racial bonus.' : '';
+      }
+      case 'classes': {
+        const sum = d.cls.reduce((a, k) => a + k.level, 0);
+        return d.cls.length && sum !== d.level ? `Class levels add up to ${sum}. Your XP gives level ${d.level}.` : '';
+      }
+      case 'lvclass': { const k = B.classes[B.lvIdx]; return k && D.classes[k.name] && !k.sub ? 'You can pick a subclass here.' : ''; }
+      case 'stats': return left(d.points.spent, d.points.avail, 'leveling point', 'spend');
+      case 'skills': return left(d.ranks.spent, d.ranks.total, 'skill rank', 'place');
+      case 'feats': return left(B.feats.length, d.feats.total, 'feat', 'choose');
+      case 'magic': {
+        const u = bSlotUse(), kinds = ['spell', 'maneuver'].filter(k => u.d.slots[k]);
+        return kinds.map(k => { const x = u.left(k); return x > 0 ? `${x} ${k} slot${x === 1 ? '' : 's'} open.` : x < 0 ? `${-x} ${k}${x === -1 ? '' : 's'} over your slots.` : ''; }).filter(Boolean).join(' ');
+      }
+      default: return '';
+    }
+  }
+  function bSave() {
+    for (const [id] of bSteps()) { const p = bProblem(id); if (p) { B.step = id; bRender(); toast(p, 'dmg'); return; } }
+    const live = roster.chars[B.id];
+    if (!live) { closeBuilder(); toast('That character is no longer in this browser.', 'dmg'); return; }
+    const c = bApply(), was = compute(clone(live));
+    // a pool that was full stays full
+    ['hp', 'pa', 'ma', 'ta', 'mana', 'stamina'].forEach(k => { const v = c.cur[k]; if (v != null && v !== '' && n(v) >= was[k].total) c.cur[k] = null; });
+    const id = B.id, level = B.mode === 'level';
+    roster.chars[id] = c;
+    closeBuilder();
+    switchTo(id);
+    toast(level ? `${esc(c.name || 'Your character')} is now level ${compute(c).level}.` : 'Changes saved.');
+  }
+  // old and new values side by side
+  function bCompare() {
+    const oc = clone(roster.chars[B.id] || B.start), nc = bApply(), o = compute(oc), d = compute(nc);
+    const rows = [];
+    const row = (label, a, b) => { if (String(a) !== String(b)) rows.push([label, a, b]); };
+    const clsText = x => x.cls.map(k => `${k.name} ${k.level}${k.sub ? ` (${k.sub})` : ''}`).join(' / ') || 'None';
+    row('Name', oc.name || 'Unnamed', nc.name || 'Unnamed');
+    [['Player', 'player'], ['Race', 'race'], ['Previous race', 'prevRace'], ['Alignment', 'alignment'], ['Deity', 'deity'], ['Resistance choice', 'raceResist'], ['Languages', 'languages'], ['Proficiencies', 'prof']].forEach(([l, k]) => row(l, oc[k] || 'None', nc[k] || 'None'));
+    row('Level', o.level, d.level); row('Classes', clsText(o), clsText(d));
+    row('XP', n(oc.xp).toLocaleString('en-US'), n(nc.xp).toLocaleString('en-US'));
+    STAT_KEYS.forEach(k => row(STAT[k].name, `${o.stat[k].score} (${sign(o.stat[k].mod)})`, `${d.stat[k].score} (${sign(d.stat[k].mod)})`));
+    [['Health', 'hp'], ['AC', 'ac'], ['Physical Armor', 'pa'], ['Magical Armor', 'ma'], ['True Armor', 'ta'], ['Mana', 'mana'], ['Stamina', 'stamina'], ['Initiative', 'init'], ['Critical Chance', 'crit']].forEach(([l, k]) => row(l, o[k].total, d[k].total));
+    row('Speed', o.speed.text, d.speed.text);
+    Object.keys(SAVE_NAME).forEach(k => row(SAVE_NAME[k], sign(o.save[k].total), sign(d.save[k].total)));
+    D.skills.forEach(sk => row(`${sk.name} rank`, o.skill[sk.name].rank, d.skill[sk.name].rank));
+    const toolText = x => (x.tools || []).filter(t => t.name).map(t => `${t.name} ${n(t.rank)}`).join(', ') || 'None';
+    row('Tools', toolText(oc), toolText(nc));
+    const diff = (a, b) => { const left = a.slice(); return b.filter(x => { const i = left.indexOf(x); if (i < 0) return true; left.splice(i, 1); return false; }); };
+    const lists = [['Spells', 'spells'], ['Maneuvers', 'maneuvers'], ['Feats', 'feats']].map(([label, k]) => {
+      const a = (oc[k] || []).map(x => x.name), b = (nc[k] || []).map(x => x.name);
+      return [label, diff(a, b), diff(b, a)];
+    }).filter(x => x[1].length || x[2].length);
+    const had = new Set();
+    const feats = x => [].concat(...x.cls.map(k => k.cls.features.map(f => [f, k.name]).concat(((k.cls.subclasses || {})[k.sub] || []).map(f => [f, k.sub])).filter(y => y[0].level <= k.level)));
+    feats(o).forEach(([f, src]) => had.add(src + '|' + f.name + '|' + f.level));
+    const gained = feats(d).filter(([f, src]) => !had.has(src + '|' + f.name + '|' + f.level));
+    return { rows, lists, gained, d };
+  }
+  function bMagicEdit() {
+    const u = bSlotUse(), d = u.d;
+    const mains = ['spell', 'maneuver'].filter(k => d.slots[k]);
+    const word = { spell: 'spells', maneuver: 'maneuvers' };
+    const granted = bGrantedSchools();
+    const own = key => (B.custom2[key].length ? `<div class="cs-b-group"><h4>Not in the game list</h4><div class="cs-b-picks">${B.custom2[key].map((x, i) => `<span class="cs-b-pick on"><button type="button" data-bx="drop:${key}:${i}" aria-label="Remove ${esc(x.name || 'unnamed')}">✕ ${esc(x.name || 'Unnamed')}</button></span>`).join('')}</div></div>` : '');
+    const block = k => `<div class="cs-b-detail"><h3 class="cs-h">${k === 'spell' ? 'Spells' : 'Maneuvers'}</h3>
+      <p>${d.slots[k]} class slots${d.slots.mem ? ` + ${d.slots.mem} from Memory${mains.length > 1 ? ' (shared)' : ''}` : ''}. Known: <b>${u.have[k]}</b>. Open tiers: ${bTierName(k).join(', ')}.</p></div>${own(k === 'spell' ? 'spells' : 'maneuvers')}${bPickList(k)}`;
+    const others = ['spell', 'maneuver'].filter(k => !d.slots[k]);
+    const showOther = k => B.extraKind || u.have[k] > 0;
+    return `${bonusBlock(RACE_BONUS_SPELLS[B.race], 'raceSpells')}${bonusBlock(bSubGrant(), 'subSpells')}
+      <label class="cs-b-filter"><span class="cs-lbl">Search</span><input id="b-filter" data-bf="filter" value="${esc(B.filter)}" placeholder="Name, school, or tier" autocomplete="off"></label>
+      <p class="cs-note">Anyone learns ${COMMON_SCHOOLS.join(', ')}.${granted.length ? ` Your class or subclass also opens ${granted.join(', ')}.` : ''}</p>
+      <label class="cs-check"><input type="checkbox" id="b-allsch" data-bchk="allSchools"${B.allSchools ? ' checked' : ''}> Show every school (GM approved)</label>
+      ${mains.map(block).join('')}
+      ${others.length ? `<label class="cs-check cs-b-extra"><input type="checkbox" id="b-extra" data-bchk="extraKind"${B.extraKind ? ' checked' : ''}> A feature also grants me ${others.map(k => word[k]).join(' and ')}</label>` : ''}
+      ${others.filter(showOther).map(k => `<p class="cs-note">${k === 'spell' ? 'Spells' : 'Maneuvers'} from features do not use your class slots. Known: ${u.have[k]}.</p>${own(word[k])}${bPickList(k)}`).join('')}`;
+  }
+  function bSubSelect(i) {
+    const k = B.classes[i], cl = D.classes[k.name];
+    return `<label><span class="cs-lbl">Subclass</span><select data-bf="classes.${i}.sub" id="b-csub${i}"${cl ? '' : ' disabled'}>${opt('', cl ? 'Choose a subclass' : '—', k.sub)}${cl ? Object.keys(cl.subclasses || {}).map(x => opt(x, x, k.sub)).join('') : ''}</select></label>`;
+  }
+  function bFeatureText(k, from) {
+    const cl = D.classes[k.name];
+    if (!cl) return '';
+    const all = (cl.features || []).concat((cl.subclasses || {})[k.sub] || []).filter(f => f.level > from && f.level <= n(k.level)).sort((a, b) => a.level - b.level);
+    return all.map(f => `<p><b>${esc(f.name)}</b> <small>(level ${f.level})</small>. ${esc(f.text)}</p>`).join('');
   }
   function closeBuilder() {
     const box = $('#cs-builder');
@@ -3118,25 +3378,27 @@
         </div></div>`;
       return;
     }
-    const idx = B_STEPS.findIndex(s => s[0] === B.step);
+    const steps = bSteps();
+    const idx = steps.findIndex(s => s[0] === B.step);
     const prob = bProblem(B.step);
-    const stepper = B_STEPS.map(([id, label], i) => {
-      const reach = i <= idx || B_STEPS.slice(0, i).every(s => !bProblem(s[0]));
+    const note = prob || (bEditing() ? bReminder(B.step) : '');
+    const stepper = steps.map(([id, label], i) => {
+      const reach = i <= idx || steps.slice(0, i).every(s => !bProblem(s[0]));
       return `<li><button type="button" class="cs-b-stepbtn${i === idx ? ' on' : ''}${i < idx ? ' done' : ''}" data-bx="go:${id}"${reach ? '' : ' disabled'}${i === idx ? ' aria-current="step"' : ''}><span class="cs-b-num">${i + 1}</span>${esc(label)}</button></li>`;
     }).join('');
     box.innerHTML = `
       <div class="cs-b-head">
-        <h2 class="cs-b-title">${esc(B_STEPS[idx][1])}</h2>
+        <h2 class="cs-b-title">${bEditing() ? esc(B.mode === 'level' ? 'Level up: ' : 'Edit: ') : ''}${esc(steps[idx][1])}</h2>
         <button type="button" class="cs-btn cs-btn-quiet cs-btn-sm" data-bx="cancel">Cancel</button>
       </div>
       <ol class="cs-b-steps" aria-label="Builder steps">${stepper}</ol>
       <div class="cs-b-body">${B_VIEWS[B.step]()}</div>
       <div class="cs-b-foot">
-        ${idx > 0 ? `<button type="button" class="cs-btn" data-bx="go:${B_STEPS[idx - 1][0]}">Back</button>` : '<span></span>'}
-        <span class="cs-b-prob${prob ? ' cs-bad' : ''}" role="status">${esc(prob)}</span>
-        ${B.step === 'review'
+        ${idx > 0 ? `<button type="button" class="cs-btn" data-bx="go:${steps[idx - 1][0]}">Back</button>` : '<span></span>'}
+        <span class="cs-b-prob${prob ? ' cs-bad' : ''}" role="status">${esc(note)}</span>
+        ${B.step === 'changes' ? `<button type="button" class="cs-btn cs-btn-red" data-bx="save">${B.mode === 'level' ? 'Finish level up' : 'Save changes'}</button>` : B.step === 'review'
           ? '<button type="button" class="cs-btn cs-btn-red" data-bx="finish">Create character</button>'
-          : `<button type="button" class="cs-btn cs-btn-red" data-bx="go:${B_STEPS[idx + 1][0]}"${prob ? ' disabled' : ''}>Next</button>`}
+          : `<button type="button" class="cs-btn cs-btn-red" data-bx="go:${steps[idx + 1][0]}"${prob ? ' disabled' : ''}>Next</button>`}
       </div>`;
     if (focusSel) { const el = $(focusSel, box); if (el) { el.focus(); if (el.setSelectionRange && el.value) el.setSelectionRange(el.value.length, el.value.length); } }
   }
@@ -3144,16 +3406,120 @@
   function bFoot() {
     const box = $('#cs-builder');
     const prob = bProblem(B.step);
-    const p = $('.cs-b-prob', box); if (p) { p.textContent = prob; p.classList.toggle('cs-bad', !!prob); }
-    const nx = $('.cs-b-foot [data-bx^="go:"]:last-child', box); if (nx && B.step !== 'review') nx.disabled = !!prob;
+    const p = $('.cs-b-prob', box); if (p) { p.textContent = prob || (bEditing() ? bReminder(B.step) : ''); p.classList.toggle('cs-bad', !!prob); }
+    const nx = $('.cs-b-foot [data-bx^="go:"]:last-child', box); if (nx && B.step !== 'review' && B.step !== 'changes') nx.disabled = !!prob;
   }
 
   const card = (key, active, title, sub, body) => `<button type="button" class="cs-b-card${active ? ' on' : ''}" data-bx="${key}" aria-pressed="${active}">
     <span class="cs-b-card-t">${esc(title)}</span>${sub ? `<span class="cs-b-card-s">${esc(sub)}</span>` : ''}${body ? `<span class="cs-b-card-b">${body}</span>` : ''}</button>`;
 
+  function bPickList(kind) {
+    const tiers = bTierName(kind);
+    const picked = kind === 'spell' ? B.spells : B.maneuvers;
+    let pool;
+    if (kind === 'spell') {
+      const ok = B.allSchools ? ALL_SCHOOLS : COMMON_SCHOOLS.concat(bGrantedSchools());
+      pool = D.spells.filter(x => picked.includes(x[0]) || (tiers.includes(x[2]) && ok.includes(x[1]))).map(x => ({ name: x[0], group: x[1], tier: x[2], href: x[3] }));
+    } else {
+      pool = D.maneuvers.filter(x => picked.includes(x[0]) || tiers.includes(x[1])).map(x => ({ name: x[0], group: x[1], tier: x[1], href: x[2] }));
+    }
+    const q = B.filter.trim().toLowerCase();
+    if (q) pool = pool.filter(x => x.name.toLowerCase().includes(q) || x.group.toLowerCase().includes(q) || x.tier.toLowerCase().includes(q));
+    const groups = {};
+    pool.forEach(x => (groups[x.group] = groups[x.group] || []).push(x));
+    return Object.keys(groups).sort().map(g => `<div class="cs-b-group"><h4>${esc(g)}</h4><div class="cs-b-picks">${groups[g].map(x => {
+      const on = picked.includes(x.name);
+      return `<span class="cs-b-pick${on ? ' on' : ''}"><button type="button" data-bx="pick:${kind}:${esc(x.name)}" aria-pressed="${on}">${on ? '✓ ' : ''}${esc(x.name)}</button>${bEditing() && kind === 'spell' ? `<small>${esc(x.tier)}</small>` : ''}${x.href ? link('info', x.href) : ''}</span>`;
+    }).join('')}</div></div>`).join('') || '<p class="cs-note">Nothing matches.</p>';
+  }
+
+  function bonusBlock(grant, bucket) {
+    if (!grant) return '';
+    const picked = B[bucket] || [];
+    const pool = D.spells.filter(x => x[2] === grant.tier && grant.schools.includes(x[1])).map(x => ({ name: x[0], group: x[1], href: x[3] }));
+    const groups = {};
+    pool.forEach(x => (groups[x.group] = groups[x.group] || []).push(x));
+    const body = Object.keys(groups).sort().map(g => `<div class="cs-b-group"><h4>${esc(g)} (${esc(grant.tier)})</h4><div class="cs-b-picks">${groups[g].map(x => {
+      const on = picked.includes(x.name);
+      return `<span class="cs-b-pick${on ? ' on' : ''}"><button type="button" data-bx="bpick:${bucket}:${esc(x.name)}" aria-pressed="${on}">${on ? '✓ ' : ''}${esc(x.name)}</button>${x.href ? link('info', x.href) : ''}</span>`;
+    }).join('')}</div></div>`).join('');
+    return `<div class="cs-b-detail"><h3>${esc(grant.label)} — Bonus Spells</h3>
+      <p class="cs-note">${esc(grant.note)} Picked: <b>${picked.length}</b> / ${grant.count}.</p>${body}</div>`;
+  }
+
   const B_VIEWS = {
+    classes() {
+      const block = i => {
+        const k = B.classes[i], cl = D.classes[k.name];
+        let picks = '';
+        if (i === 0 && cl) picks = bClassProfSpec(k.name).picks.map(p => {
+          const cur = B.profChoice[p.key] || '';
+          const opts = p.kind === 'tool' ? D.tools.map(t => opt(t, t, cur)) : bWeaponOptions(p.kind).map(w => opt(w.name, w.name, cur));
+          return `<label><span class="cs-lbl">${esc(p.label)}</span><select data-bf="profChoice.${p.key}" id="b-prof-${p.key}">${opt('', 'Choose', cur)}${opts.join('')}</select></label>`;
+        }).join('');
+        return `<div class="cs-b-detail"><h3 class="cs-h">Class ${i + 1}</h3><div class="cs-b-grid2">
+          <label><span class="cs-lbl">Class</span><select data-bf="classes.${i}.name" id="b-cname${i}">${opt('', i ? 'None' : 'Choose a class', k.name)}${CLASS_NAMES.map(x => opt(x, x, k.name)).join('')}</select></label>
+          <label><span class="cs-lbl">Level</span><input type="number" class="cs-num" id="b-clv${i}" data-bcl="${i}" min="0" max="25" value="${n(k.level)}"${cl ? '' : ' disabled'}></label>
+          ${bSubSelect(i)}${picks}</div></div>`;
+      };
+      return `<p class="cs-note">Your XP gives level ${bLevel()}. Use Level up to gain a level step by step.</p>${block(0)}${block(1)}`;
+    },
+    lvclass() {
+      const st = B.start.classes, active = k => D.classes[k.name] && n(k.level) > 0;
+      const free = [0, 1].find(i => !active(st[i]));
+      const cards = [0, 1].filter(i => active(st[i]) && n(st[i].level) < 25).map(i => card(`lvpick:up:${i}`, B.lvKey === `up:${i}`, st[i].name, `Level ${n(st[i].level)} to ${n(st[i].level) + 1}${st[i].sub ? ' · ' + st[i].sub : ''}`, ''));
+      const others = free === undefined ? [] : CLASS_NAMES.filter(x => !st.some(k => active(k) && k.name === x)).map(x => card(`lvpick:new:${free}:${x}`, B.lvKey === `new:${free}:${x}`, x, 'Start at level 1', ''));
+      let detail = '';
+      if (B.lvIdx >= 0) {
+        const k = B.classes[B.lvIdx], isNew = B.lvKey.startsWith('new'), was = isNew ? 0 : n(k.level) - 1;
+        const text = bFeatureText(k, was);
+        detail = `<div class="cs-b-detail"><h3 class="cs-h">${esc(k.name)} ${n(k.level)}</h3>${isNew || !st[B.lvIdx].sub ? `<div class="cs-b-grid2">${bSubSelect(B.lvIdx)}</div>` : ''}${text || '<p>No new class features at this level.</p>'}</div>`;
+      }
+      return `<p>Pick the class that gains a level.</p><div class="cs-b-cards">${cards.join('')}</div>${others.length ? `<details class="cs-b-multi"${B.lvKey.startsWith('new') ? ' open' : ''}><summary>Add a second class</summary><div class="cs-b-cards">${others.join('')}</div></details>` : ''}${detail}`;
+    },
+    skills() {
+      const d = compute(bChar(true));
+      const full = d.ranks.spent >= d.ranks.total;
+      const step = (act, key, v, min, what) => `<span class="cs-b-step"><button type="button" class="cs-btn cs-btn-sm" data-bx="${act}:${esc(key)}:-1" aria-label="Remove a rank from ${esc(what)}"${v > min ? '' : ' disabled'}>−</button><b>${v}</b><button type="button" class="cs-btn cs-btn-sm" data-bx="${act}:${esc(key)}:1" aria-label="Add a rank to ${esc(what)}"${full ? ' disabled' : ''}>+</button></span>`;
+      const rows = D.skills.map(sk => `<tr><th scope="row">${esc(sk.name)} <small>${STAT[d.skill[sk.name].stat].abbr}</small></th><td>${step('rank', sk.name, n(B.skills[sk.name]), bFloor('skills', sk.name), sk.name)}</td><td class="cs-b-score"><b>${sign(d.skill[sk.name].total)}</b></td></tr>`).join('');
+      const tools = B.tools.map((t, i) => {
+        const old = B.mode === 'level' && i < B.start.tools.length;
+        return `<div class="cs-b-toolrow">${old ? `<b>${esc(t.name || 'Unnamed tool')}</b>` : `<select data-bf="tools.${i}.name" id="b-tool${i}" aria-label="Tool">${opt('', 'Choose a tool', t.name)}${D.tools.map(x => opt(x, x, t.name)).join('')}${t.name && !D.tools.includes(t.name) ? opt(t.name, t.name, t.name) : ''}</select>`}
+          ${step('trank', String(i), n(t.rank), old ? n(B.start.tools[i].rank) : 0, t.name || 'this tool')}
+          ${old ? '' : `<button type="button" class="cs-x" data-bx="tooldel:${i}" aria-label="Remove ${esc(t.name || 'tool')}">×</button>`}</div>`;
+      }).join('');
+      return `<p>Skill ranks: <b>${d.ranks.spent}</b> of ${d.ranks.total} placed. Skills and tools share them.</p>
+        <div class="cs-table-wrap"><table class="cs-b-stats cs-b-skills"><thead><tr><th>Skill</th><th>Rank</th><th>Total</th></tr></thead><tbody>${rows}</tbody></table></div>
+        <h3 class="cs-h">Tools</h3>${tools || '<p class="cs-note">No tools yet.</p>'}
+        <div class="cs-btnrow"><button type="button" class="cs-btn cs-btn-sm" data-bx="tooladd">Add tool</button></div>`;
+    },
+    feats() {
+      const total = compute(bChar(true)).feats.total;
+      const mine = B.feats.map((x, i) => {
+        const old = B.mode === 'level' && x.from >= 0;
+        return `<div class="cs-b-toolrow"><b>${link(x.f.name || 'Unnamed feat', x.f.href)}</b><input data-bf="feats.${i}.f.notes" id="b-featn${i}" value="${esc(x.f.notes || '')}" placeholder="Choice or notes" aria-label="Notes for ${esc(x.f.name || 'feat')}">${old ? '' : `<button type="button" class="cs-x" data-bx="featdel:${i}" aria-label="Remove ${esc(x.f.name || 'feat')}">×</button>`}</div>`;
+      }).join('');
+      const q = B.filter.trim().toLowerCase();
+      const pool = D.feats.filter(f => !q || f[0].toLowerCase().includes(q));
+      return `<p>Feats: <b>${B.feats.length}</b> of ${total}.</p>${mine || '<p class="cs-note">No feats yet.</p>'}
+        <p class="cs-note">Open info to check a feat's prerequisites. The builder does not check them.</p>
+        <label class="cs-b-filter"><span class="cs-lbl">Search</span><input id="b-filter" data-bf="filter" value="${esc(B.filter)}" autocomplete="off"></label>
+        <div class="cs-b-picks">${pool.map(f => `<span class="cs-b-pick${B.feats.some(x => x.f.name === f[0]) ? ' on' : ''}"><button type="button" data-bx="featadd:${esc(f[0])}" aria-label="Add ${esc(f[0])}">+ ${esc(f[0])}</button>${link('info', f[1])}</span>`).join('') || '<p class="cs-note">Nothing matches.</p>'}</div>`;
+    },
+    changes() {
+      const x = bCompare();
+      const todo = bSteps().map(([id, label]) => [id, label, bReminder(id)]).filter(y => y[2]);
+      const none = !x.rows.length && !x.lists.length && !x.gained.length;
+      return `<div class="cs-b-review">
+        ${none ? '<p>Nothing has changed.</p>' : ''}
+        ${x.rows.length ? `<div class="cs-table-wrap"><table class="cs-b-stats cs-b-diff"><thead><tr><th>Value</th><th>Before</th><th>After</th></tr></thead><tbody>${x.rows.map(r => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td><b>${esc(r[2])}</b></td></tr>`).join('')}</tbody></table></div>` : ''}
+        ${x.lists.map(([l, add, rem]) => `<p><b>${l}:</b> ${[add.length ? 'added ' + esc(add.join(', ')) : '', rem.length ? 'removed ' + esc(rem.join(', ')) : ''].filter(Boolean).join('; ')}</p>`).join('')}
+        ${x.gained.length ? `<h3 class="cs-h">New features</h3>${x.gained.map(([f, src]) => `<p><b>${esc(f.name)}</b> <small>(${esc(src)} ${f.level})</small>. ${esc(f.text)}</p>`).join('')}` : ''}
+        ${todo.length ? `<h3 class="cs-h">Still open</h3><ul class="cs-b-warn">${todo.map(([id, label, t]) => `<li>${esc(label)}: ${esc(t)} <button type="button" class="cs-btn cs-btn-sm" data-bx="go:${id}">Go there</button></li>`).join('')}</ul><p class="cs-note">You can save now and finish these later.</p>` : ''}
+      </div>`;
+    },
     who() {
-      return `<p class="cs-note">Start with who your character is. You can change any of this later on the sheet.</p>
+      return `${bEditing() ? '' : '<p class="cs-note">Start with who your character is. You can change any of this later on the sheet.</p>'}
       <div class="cs-b-grid2">
         <label><span class="cs-lbl">Character name</span><input id="b-name" data-bf="name" value="${esc(B.name)}" autocomplete="off"></label>
         <label><span class="cs-lbl">Player</span><input id="b-player" data-bf="player" value="${esc(B.player)}" autocomplete="off"></label>
@@ -3235,12 +3601,15 @@
     },
     stats() {
       const d = compute(bChar(true));
+      const locked = B.mode === 'level';
       const usedIdx = STAT_KEYS.map(k => B.assign[k]).filter(v => v !== '').map(Number);
       const rows = STAT_KEYS.map(k => {
         const s = d.stat[k];
         let baseCell;
         const list = B.method === 'rolled' ? (B.rolls || null) : STAT_ARRAY;
-        if (B.method !== 'custom' && !list) {
+        if (locked) {
+          baseCell = `<b>${n(B.custom[k])}</b>`;
+        } else if (B.method !== 'custom' && !list) {
           baseCell = '<span class="cs-note">Roll first</span>';
         } else if (B.method !== 'custom') {
           baseCell = `<select id="b-as-${k}" data-bas="${k}" aria-label="${STAT[k].name} base">${opt('', '—', String(B.assign[k]))}${list.map((v, i) => (usedIdx.includes(i) && String(B.assign[k]) !== String(i)) ? '' : opt(String(i), String(v), String(B.assign[k]))).join('')}</select>`;
@@ -3248,65 +3617,35 @@
           baseCell = `<input type="number" class="cs-num" id="b-cu-${k}" data-bcu="${k}" value="${n(B.custom[k])}" min="1" max="30" aria-label="${STAT[k].name} base">`;
         }
         const other = s.parts.filter(p => p[0] !== 'Base' && p[0] !== 'Leveling points').map(p => `${esc(p[0])} ${sign(p[1])}`).join(', ');
-        return `<tr><th scope="row">${esc(STAT[k].name)}${k === (bClass() || {}).primary ? ' <small>primary</small>' : k === (bClass() || {}).secondary ? ' <small>secondary</small>' : ''}</th>
+        return `<tr><th scope="row">${esc(STAT[k].name)}${bClassList().some(x => x.cls.primary === k) ? ' <small>primary</small>' : bClassList().some(x => x.cls.secondary === k) ? ' <small>secondary</small>' : ''}</th>
           <td>${baseCell}</td><td class="cs-b-other">${other || '—'}</td>
-          <td><span class="cs-b-step"><button type="button" class="cs-btn cs-btn-sm" data-bx="pt:${k}:-1" aria-label="Remove a point from ${STAT[k].name}"${n(B.lvl[k]) ? '' : ' disabled'}>−</button><b>${n(B.lvl[k])}</b><button type="button" class="cs-btn cs-btn-sm" data-bx="pt:${k}:1" aria-label="Add a point to ${STAT[k].name}"${bSpent() < bPoints() ? '' : ' disabled'}>+</button></span></td>
+          <td><span class="cs-b-step"><button type="button" class="cs-btn cs-btn-sm" data-bx="pt:${k}:-1" aria-label="Remove a point from ${STAT[k].name}"${n(B.lvl[k]) > bFloor('lvl', k) ? '' : ' disabled'}>−</button><b>${n(B.lvl[k])}</b><button type="button" class="cs-btn cs-btn-sm" data-bx="pt:${k}:1" aria-label="Add a point to ${STAT[k].name}"${bSpent() < bPoints() ? '' : ' disabled'}>+</button></span></td>
           <td class="cs-b-score"><b>${s.score}</b> <span>(${sign(s.mod)})</span></td></tr>`;
       }).join('');
-      return `<div class="cs-seg cs-b-method" role="radiogroup" aria-label="Stat method">
+      return `${bEditing() ? '' : `<div class="cs-seg cs-b-method" role="radiogroup" aria-label="Stat method">
           <button type="button" role="radio" aria-checked="${B.method === 'array'}" data-bx="method:array" class="${B.method === 'array' ? 'on' : ''}">Selective Array</button>
           <button type="button" role="radio" aria-checked="${B.method === 'rolled'}" data-bx="method:rolled" class="${B.method === 'rolled' ? 'on' : ''}">Rolled Array</button>
           <button type="button" role="radio" aria-checked="${B.method === 'custom'}" data-bx="method:custom" class="${B.method === 'custom' ? 'on' : ''}">GM approved scores</button>
-        </div>
+        </div>`}
         ${B.method === 'rolled' ? (B.rolls
           ? `<p class="cs-b-rolls">Your rolls: ${B.rolls.map((v, i) => `<b>${v}</b> <small>(${B.rollDice[i].join(', ')}, drop ${Math.min(...B.rollDice[i])})</small>`).join(' · ')}</p>`
           : '<p><button type="button" class="cs-btn cs-btn-red" data-bx="roll">Roll 4d4 seven times</button></p>') : ''}
-        <p class="cs-note">${B.method === 'array' ? `Place each number once: ${STAT_ARRAY.join(', ')}. ${link('Stat Generation', 'stat-generation.html')} explains the array.` : B.method === 'rolled' ? 'Each number is 4d4 with the lowest die dropped. Place each number once. You roll once. Ask your GM before you roll again.' : 'Type the base scores your GM approved.'} Race, size, and your class bonuses add on their own. Then spend ${bPoints()} leveling points.</p>
+        <p class="cs-note">${locked ? `Level ${bLevel()} has ${bPoints()} leveling points in total.` : bEditing() ? 'Base is the score saved on the sheet, before race, size, and class bonuses.' : B.method === 'array' ? `Place each number once: ${STAT_ARRAY.join(', ')}. ${link('Stat Generation', 'stat-generation.html')} explains the array.` : B.method === 'rolled' ? 'Each number is 4d4 with the lowest die dropped. Place each number once. You roll once. Ask your GM before you roll again.' : 'Type the base scores your GM approved.'} Race, size, and your class bonuses add on their own. ${locked ? 'Spend the points you have left.' : `${bEditing() ? 'You have' : 'Then spend'} ${bPoints()} leveling points${bEditing() ? ` at level ${bLevel()}` : ''}.`}</p>
         <div class="cs-table-wrap"><table class="cs-b-stats"><thead><tr><th>Stat</th><th>Base</th><th>Race, size, class</th><th>Leveling points</th><th>Score</th></tr></thead><tbody>${rows}</tbody></table></div>
         <p class="cs-note">Leveling points: ${bSpent()} of ${bPoints()} spent. Modifier = (score − 8) ÷ 2, rounded down.</p>
         <p class="cs-b-preview">Health ${d.hp.total} · AC ${d.ac.total} · Mana ${d.mana.total} · Stamina ${d.stamina.total} · Evasion ${sign(d.save.evasion.total)} · Body ${sign(d.save.body.total)} · Mind ${sign(d.save.mind.total)}</p>`;
     },
     magic() {
+      if (bEditing()) return bMagicEdit();
       const s = bSlots(), cl = bClass();
       const main = s.kind;
       const other = main === 'spell' ? 'maneuver' : 'spell';
       const mainPicked = main === 'spell' ? B.spells : B.maneuvers;
-      const list = kind => {
-        const tiers = bTierName(kind);
-        const picked = kind === 'spell' ? B.spells : B.maneuvers;
-        let pool;
-        if (kind === 'spell') {
-          const ok = B.allSchools ? ALL_SCHOOLS : COMMON_SCHOOLS.concat(bGrantedSchools());
-          pool = D.spells.filter(x => tiers.includes(x[2]) && ok.includes(x[1])).map(x => ({ name: x[0], group: x[1], tier: x[2], href: x[3] }));
-        } else {
-          pool = D.maneuvers.filter(x => tiers.includes(x[1])).map(x => ({ name: x[0], group: x[1], tier: x[1], href: x[2] }));
-        }
-        const q = B.filter.trim().toLowerCase();
-        if (q) pool = pool.filter(x => x.name.toLowerCase().includes(q) || x.group.toLowerCase().includes(q));
-        const groups = {};
-        pool.forEach(x => (groups[x.group] = groups[x.group] || []).push(x));
-        return Object.keys(groups).sort().map(g => `<div class="cs-b-group"><h4>${esc(g)}</h4><div class="cs-b-picks">${groups[g].map(x => {
-          const on = picked.includes(x.name);
-          return `<span class="cs-b-pick${on ? ' on' : ''}"><button type="button" data-bx="pick:${kind}:${esc(x.name)}" aria-pressed="${on}">${on ? '✓ ' : ''}${esc(x.name)}</button>${x.href ? link('info', x.href) : ''}</span>`;
-        }).join('')}</div></div>`).join('') || '<p class="cs-note">Nothing matches.</p>';
-      };
+      const list = bPickList;
       const granted = bGrantedSchools();
       const word = main === 'spell' ? 'spells' : 'maneuvers';
-      const bonusBlock = (grant, bucket) => {
-        if (!grant) return '';
-        const picked = B[bucket] || [];
-        const pool = D.spells.filter(x => x[2] === grant.tier && grant.schools.includes(x[1])).map(x => ({ name: x[0], group: x[1], href: x[3] }));
-        const groups = {};
-        pool.forEach(x => (groups[x.group] = groups[x.group] || []).push(x));
-        const body = Object.keys(groups).sort().map(g => `<div class="cs-b-group"><h4>${esc(g)} (${esc(grant.tier)})</h4><div class="cs-b-picks">${groups[g].map(x => {
-          const on = picked.includes(x.name);
-          return `<span class="cs-b-pick${on ? ' on' : ''}"><button type="button" data-bx="bpick:${bucket}:${esc(x.name)}" aria-pressed="${on}">${on ? '✓ ' : ''}${esc(x.name)}</button>${x.href ? link('info', x.href) : ''}</span>`;
-        }).join('')}</div></div>`).join('');
-        return `<div class="cs-b-detail"><h3>${esc(grant.label)} — Bonus Spells</h3>
-          <p class="cs-note">${esc(grant.note)} Picked: <b>${picked.length}</b> / ${grant.count}.</p>${body}</div>`;
-      };
       const raceBonusHtml = bonusBlock(RACE_BONUS_SPELLS[B.race], 'raceSpells');
-      const subBonusHtml = bonusBlock(SUB_BONUS_SPELLS[B.sub], 'subSpells');
+      const subBonusHtml = bonusBlock(bSubGrant(), 'subSpells');
       return `${raceBonusHtml}${subBonusHtml}
         <p>${esc(B.cls)} learns ${word}. At level 1 you know up to <b>${s.slots}</b> ${bTierName(main).join(' or ')} ${word} (${cl.slots[0]} class slots${s.slots > cl.slots[0] ? ` + ${s.slots - cl.slots[0]} from Memory` : ''}). Picked: <b>${mainPicked.length}</b>.</p>
         ${main === 'spell' ? `<p class="cs-note">Anyone learns ${COMMON_SCHOOLS.join(', ')}.${granted.length ? ` Your class or subclass also opens ${granted.join(', ')}.` : ''} Other schools need a feature that grants them.</p>
@@ -3380,12 +3719,22 @@
       const path = el.dataset.bf;
       setPath(B, path, el.value);
       if (path === 'prevRace') B.raceChoice = {};
+      if (/^classes\.\d\.name$/.test(path)) {
+        const k = B.classes[n(path.split('.')[1])];
+        k.sub = ''; k.level = k.name ? Math.max(1, n(k.level)) : 0;
+        if (path === 'classes.0.name') { B.cls = k.name; B.profChoice = {}; }
+      }
       if (el.tagName === 'SELECT') bRender('#' + el.id);
       else if (path === 'filter') bRender('#b-filter');
       else bFoot();
       return;
     }
     if (el.dataset.bas && e.type === 'change') { B.assign[el.dataset.bas] = el.value; bRender('#' + el.id); return; }
+    if (el.dataset.bcl) {
+      B.classes[n(el.dataset.bcl)].level = clamp(n(el.value), 0, 25);
+      if (e.type === 'change') bRender('#' + el.id); else bFoot();
+      return;
+    }
     if (el.dataset.bcu) { B.custom[el.dataset.bcu] = clamp(n(el.value), 1, 60); if (e.type === 'change') bRender('#' + el.id); return; }
     if (el.dataset.bchk && e.type === 'change') { B[el.dataset.bchk] = el.checked; bRender('#' + el.id); }
   }
@@ -3401,14 +3750,17 @@
       case 'close': closeBuilder(); return;
       case 'import': closeBuilder(); importChar(); return;
       case 'cancel':
-        if (B.name || B.race || B.cls) {
+        if (bEditing()) {
+          if (JSON.stringify(bDraft()) !== B.snap) modal('Discard your changes?', '<p>The character stays as it was.</p>', [{ label: 'Discard', cls: 'cs-btn-red', fn: closeBuilder }, { label: 'Keep going' }]);
+          else closeBuilder();
+        } else if (B.name || B.race || B.cls) {
           modal('Leave the builder?', '<p>The character you started will not be saved.</p>', [{ label: 'Leave', cls: 'cs-btn-red', fn: closeBuilder }, { label: 'Keep building' }]);
         } else closeBuilder();
         return;
       case 'race':
         if (B.race !== arg) { B.race = arg; B.prevRace = ''; B.raceChoice = {}; B.raceResist = ''; B.adaptations = ['', '']; B.langChoice = ['', '']; B.raceSpells = []; }
         break;
-      case 'class': if (B.cls !== arg) { B.cls = arg; B.sub = ''; B.profChoice = {}; B.spells = []; B.subSpells = []; B.maneuvers = []; } break;
+      case 'class': if (!bEditing() && B.cls !== arg) { B.cls = arg; B.sub = ''; B.profChoice = {}; B.spells = []; B.subSpells = []; B.maneuvers = []; } break;
       case 'sub': if (B.sub !== arg) { B.sub = arg; B.subSpells = []; } break;
       case 'method': if (B.method !== arg) { B.method = arg; STAT_KEYS.forEach(k => { B.assign[k] = ''; }); } break;
       case 'roll': {
@@ -3417,13 +3769,52 @@
         B.rolls = B.rollDice.map(r => r.reduce((a, b) => a + b, 0) - Math.min(...r));
         break;
       }
-      case 'pt': { const [k, dv] = arg.split(':'); const v = n(B.lvl[k]) + n(dv); if (v >= 0 && bSpent() + n(dv) <= bPoints()) B.lvl[k] = v; break; }
+      case 'pt': { const [k, dv] = arg.split(':'); const v = n(B.lvl[k]) + n(dv); if (v >= bFloor('lvl', k) && (n(dv) < 0 || bSpent() + n(dv) <= bPoints())) B.lvl[k] = v; break; }
+      case 'lvpick': {
+        const [how, at, nm] = arg.split(':');
+        B.classes = clone(B.start.classes);
+        const i = n(at), k = B.classes[i];
+        if (how === 'new') Object.assign(k, { name: nm, level: 1, sub: '' }); else k.level = n(k.level) + 1;
+        B.lvIdx = i; B.lvKey = arg;
+        B.cls = B.classes[0].name; B.sub = B.classes[0].sub;
+        break;
+      }
+      case 'rank': {
+        const j = arg.lastIndexOf(':'), nm = arg.slice(0, j), dv = n(arg.slice(j + 1)), v = n(B.skills[nm]) + dv;
+        if (v < bFloor('skills', nm)) break;
+        if (dv > 0 && bRanksLeft() <= 0) { toast('No skill ranks left.', 'dmg'); return; }
+        B.skills[nm] = v; break;
+      }
+      case 'trank': {
+        const [ti, dv] = arg.split(':').map(Number), tl = B.tools[ti], v = n(tl.rank) + dv;
+        if (v < (B.mode === 'level' && B.start.tools[ti] ? n(B.start.tools[ti].rank) : 0)) break;
+        if (dv > 0 && bRanksLeft() <= 0) { toast('No skill ranks left.', 'dmg'); return; }
+        tl.rank = v; break;
+      }
+      case 'tooladd': B.tools.push({ name: '', rank: 0 }); break;
+      case 'tooldel': if (B.mode === 'edit' || n(arg) >= B.start.tools.length) B.tools.splice(n(arg), 1); break;
+      case 'featadd': {
+        const total = compute(bChar(true)).feats.total;
+        if (B.feats.length >= total) { toast(`You have ${total} feat${total === 1 ? '' : 's'} at level ${bLevel()}. Remove one first.`, 'dmg'); return; }
+        const f = FEAT_BY_NAME[arg.toLowerCase()];
+        B.feats.push({ f: { name: f ? f[0] : arg, href: f ? f[1] : '', notes: '' }, from: -1 });
+        break;
+      }
+      case 'featdel': if (B.mode === 'edit' || B.feats[n(arg)].from < 0) B.feats.splice(n(arg), 1); break;
+      case 'drop': { const j = arg.indexOf(':'), key = arg.slice(0, j); B.custom2[key].splice(n(arg.slice(j + 1)), 1); break; }
+      case 'save': bSave(); return;
       case 'pick': {
         const i = arg.indexOf(':'); const kind = arg.slice(0, i), name = arg.slice(i + 1);
         const arr = kind === 'spell' ? B.spells : B.maneuvers;
         const at = arr.indexOf(name);
         if (at >= 0) arr.splice(at, 1);
         else {
+          if (bEditing()) {
+            const u = bSlotUse();
+            if (u.d.slots[kind] && u.left(kind) <= 0) { toast(`Every ${kind} slot is full. Remove one first.`, 'dmg'); return; }
+            arr.push(name);
+            break;
+          }
           const s = bSlots();
           if (kind === s.kind && arr.length >= s.slots) { toast(`Every slot is full (${s.slots}). Remove one first.`, 'dmg'); return; }
           arr.push(name);
@@ -3432,7 +3823,7 @@
       }
       case 'bpick': {
         const i = arg.indexOf(':'); const bucket = arg.slice(0, i), name = arg.slice(i + 1);
-        const grant = bucket === 'raceSpells' ? RACE_BONUS_SPELLS[B.race] : SUB_BONUS_SPELLS[B.sub];
+        const grant = bucket === 'raceSpells' ? RACE_BONUS_SPELLS[B.race] : bSubGrant();
         if (!grant) break;
         const arr = B[bucket] || (B[bucket] = []);
         const at = arr.indexOf(name);
@@ -3641,6 +4032,8 @@
     switch (ds.act) {
       case 'close-pop': hidePop(); break;
       case 'new': openBuilder(); break;
+      case 'edit-char': openEditor('edit'); break;
+      case 'level-up': openEditor('level'); break;
       case 'new-blank': addChar(blankChar(), 'Blank character started.'); setTab('character'); $('#cs-name').focus(); break;
       case 'characters': location.href = 'characters.html'; break;
       case 'start': openBuilder({ replaceId: c.id }); break;

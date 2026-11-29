@@ -9,4 +9,4 @@ requirements: "Words of Power, Sigils"
 duration: "1 Round"
 concentration: "No"
 ---
-The caster creates a claw of lightning that attempts to crush a creature within 1 meter of itself of the caster's choice. That creature must succeed on a Resistance (Body) save or take 8d8 air damage and be shocked. A creature wearing or made of metal receives a -5 penalty to its save. The claw acts at the end of the caster's next turn.
+You conjure a claw of crackling lightning at a point you can see within range. At the end of your next turn, the claw snaps shut around a creature of your choice within 1 meter of it. That creature must succeed on a Resistance (Body) save or take 8d8 air damage and become Shocked. A creature wearing or made of metal takes a −5 penalty on this save.

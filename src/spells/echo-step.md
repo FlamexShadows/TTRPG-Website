@@ -9,4 +9,4 @@ requirements: "Words of Power"
 duration: "Instant"
 concentration: "No"
 ---
-The caster steps 3 meters in any direction, leaving behind a flickering after-image of itself a half-second out of sync. The first attack roll made against the caster before the start of its next turn automatically misses as it strikes the echo.
+The caster steps 3 meters in any direction, leaving behind a flickering after-image of itself a half-second out of sync. The first attack roll made against the caster before the start of its next turn gains a 30% miss chance.

@@ -1,7 +1,7 @@
 ---
 name: "Vile Ray"
 range: "20 Meters"
-ap: "4"
+ap: "3"
 rank: "Minor"
 school: "Demonology"
 subtype: "Damnation"

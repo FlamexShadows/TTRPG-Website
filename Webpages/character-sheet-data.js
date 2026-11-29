@@ -5421,10 +5421,10 @@ window.SPARKS_DATA = {
    "evasion.html"
   ],
   [
-   "Thunderclap Step",
+   "Ride the Lightning",
    "Aeromancy",
-   "Major",
-   "thunderclap-step.html"
+   "Adept",
+   "ride-the-lightning.html"
   ],
   [
    "Eye of the Storm",
@@ -5763,12 +5763,6 @@ window.SPARKS_DATA = {
    "moments-glance.html"
   ],
   [
-   "Rust and Dust",
-   "Chronomancy",
-   "Minor",
-   "rust-and-dust.html"
-  ],
-  [
    "Echo Step",
    "Chronomancy",
    "Minor",
@@ -5831,7 +5825,7 @@ window.SPARKS_DATA = {
   [
    "Greater Planar Rift",
    "Chronomancy",
-   "Major",
+   "Grand",
    "greater-planar-rift.html"
   ],
   [
@@ -6311,7 +6305,7 @@ window.SPARKS_DATA = {
   [
    "Meteoric Spire",
    "Geomancy",
-   "Major",
+   "Adept",
    "meteoric-spire.html"
   ],
   [
@@ -6333,10 +6327,10 @@ window.SPARKS_DATA = {
    "magma-wake.html"
   ],
   [
-   "Continental Wrath",
+   "Meteor Shower",
    "Geomancy",
    "Grand",
-   "continental-wrath.html"
+   "meteor-shower.html"
   ],
   [
    "Celestial Shroud",
@@ -6579,15 +6573,15 @@ window.SPARKS_DATA = {
    "create-ice-golem.html"
   ],
   [
-   "Glacial Tomb",
+   "Frostwind",
    "Hydromancy",
    "Major",
-   "glacial-tomb.html"
+   "frostwind.html"
   ],
   [
    "Riptide Serpent",
    "Hydromancy",
-   "Major",
+   "Adept",
    "riptide-serpent.html"
   ],
   [
@@ -6609,10 +6603,10 @@ window.SPARKS_DATA = {
    "tsunami.html"
   ],
   [
-   "Tomb of Ice",
+   "Glacial Tomb",
    "Hydromancy",
    "Grand",
-   "tomb-of-ice.html"
+   "glacial-tomb.html"
   ],
   [
    "Wrath of the Tides",
@@ -7533,7 +7527,7 @@ window.SPARKS_DATA = {
    "ambusher.html"
   ],
   [
-   "Barbed Arrow",
+   "Barbed Ammunition",
    "Basic",
    "barbed-arrow.html"
   ],
@@ -7581,11 +7575,6 @@ window.SPARKS_DATA = {
    "Firearm Specialist",
    "Basic",
    "firearm-specialist.html"
-  ],
-  [
-   "Focused Palm",
-   "Basic",
-   "focused-palm.html"
   ],
   [
    "Impale",
@@ -7973,7 +7962,7 @@ window.SPARKS_DATA = {
    "acrobatic-assault.html"
   ],
   [
-   "Alter Weapon, Greater",
+   "Greater Alter Weapon",
    "Master",
    "alter-weapon-greater.html"
   ],
@@ -8239,6 +8228,10 @@ window.SPARKS_DATA = {
   [
    "Nimbily Armored",
    "nimbily-armored.html"
+  ],
+  [
+   "Under The Gun",
+   "under-the-gun.html"
   ]
  ],
  "spellTiers": [
@@ -8791,6 +8784,15 @@ window.SPARKS_DATA = {
    "perLevel": false,
    "note": "On a hit, teleport up to 5 meters.",
    "text": "A teleporting weapon allows for rapid repositioning. When you hit with a teleporting weapon, you can teleport up to 5 meters to an unoccupied space you can see. This teleportation does not provoke opportunity attacks."
+  },
+  {
+   "name": "Seeking",
+   "for": "weapon",
+   "cost": 1,
+   "perLevel": true,
+   "maxLevel": 10,
+   "note": "Reduces miss chance by 10% for each level.",
+   "text": "A seeking weapon automatically tracks its target reducing miss chance by 10% for each level."
   },
   {
    "name": "Sharing",

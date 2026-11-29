@@ -1,6 +1,6 @@
 ---
 name: "Dueling Waves"
-range: "Sight"
+range: "15 Meters"
 ap: "3"
 rank: "Adept"
 school: "Hydromancy"

@@ -12,7 +12,7 @@ concentration: "No"
 The caster touches a creature as it grows one of the following choices of the casters choosing. A creature cannot have more than one mutation at a time. These mutations can appear in any way the caster desires.
 
 Thicken Skin<br>
-The target gains resistance 5 to physical damage.
+The target gains resistance 5 to a physical damage type of the caster's choice.
 
 Noxious Blood <br>
 Whenever a creature strikes the target with a melee attack the creature takes 1d6 poison damage.

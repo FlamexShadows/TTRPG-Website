@@ -64,6 +64,15 @@ Added November 25, 2026.
 - General Smithing is a new shop in shops-data.js, built from the weapon, armor, and shield tables in character-sheet-data.js. Items without a price stay out. Weapons, armor, and shields bought in the shops have an Equip button in the sheet inventory.
 - Shops.xlsx does not have General Smithing. If you rebuild shops-data.js from it, add the shop again.
 
+## Edit character and Level up
+
+Added November 28, 2026. Design: docs/superpowers/specs/2026-11-28-builder-edit-level-up-design.md.
+
+- Edit character and Level up, in the toolbar, open the builder on the current character. Level up is highlighted when XP is ahead of the class levels.
+- `startEditor` reads a character into the builder. `bApply` writes the draft back over the stored character and touches only the fields the builder has steps for.
+- Level up adds one class level or a second class. Without enough XP it asks first, then sets XP to the new level's minimum.
+- Reminders about unspent points, ranks, feats, and slots never block saving.
+
 ## Rules the sheet follows where the Google Sheet differed
 
 Each of these has a switch on the Bonuses & Rules tab, per character.

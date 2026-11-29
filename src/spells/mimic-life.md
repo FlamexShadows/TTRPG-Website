@@ -10,22 +10,28 @@ duration: "Permanent"
 concentration: "No"
 ---
 <div class="spell-text-html">
-<p>The caster targets the corpse of a creature reanimating it with a semblance of life. The creature is reanimated as a zombie if it has flesh or a skeleton if it remains as bones. This spell fails to animate a body missing a head.</p>
-<h3>Undead Puppet</h3>
-<p><b>Creature Type:</b> Undead</p>
-<p><b>Size:</b> Size of Corpse </p>
-<p><b>Physical Armor:</b> 1 * Caster Modifier </p>
-<p><b>Magic Armor:</b> 1 * Caster Modifier </p>
-<p><b>Armor Class:</b> Caster Modifier / 2</p>
-<p><b>Hit Points:</b> Caster Modifier</p>
-<p><b>Alignment:</b> Unaligned</p>
-<p><b>Threat Rating:</b> N/A</p>
-<p><b>Languages:</b> Understands languages of its caster</p>
-<p><b>Speed:</b> 2</p>
-<p><b>Resistance:</b> N/A</p>
-<p><b>Immunities:</b> N/A</p>
-<h4>Actions</h4>
-<p><b>Bite</b></p>
-<p><b>Attack Bonus:</b> Casting Modifier / 2</p>
-<p><b>Attack Damage:</b> 1d6+4 physical +2d8 Poison damage</p>
+<p>The caster targets the corpse of a creature reanimating it with a semblance of life. The creature is reanimated as a zombie if it has flesh or a skeleton if it remains as bones. This spell fails to animate a body missing a head.
+All of the puppet's DC's use the caster's Magic Potency DC. When upcast the spell only modifies the stats effected by its tier.
+The undead puppet has the following stats:</p>
+<ul>
+<li>Creature Type: Undead</li>
+<li>Alignment: Unaligned</li>
+<li>AC: Casting Modifier+10</li>
+<li>Size: Size of Corpse</li>
+<li>Armor: Casting Modifier*5</li>
+<li>HP: 50+Casting Modifier</li>
+<li>Speed: 5 Meters</li>
+<li>STR: (5*Spell Tier) +Casting Modifier</li>
+<li>FIN: Casting Modifier</li>
+<li>FORT: (3*Spell Tier) +Casting Modifier</li>
+<li>INT: Casting Modifier</li>
+<li>WITS: Casting Modifier</li>
+<li>CHA: Casting Modifier</li>
+<li>Languages: Understands languages of its caster</li>
+</ul>
+<p><b>Actions:</b><br>
+Bite<br>
+Range: 1 Meter<br>
+Attack Modifier: (5*Spell Tier)+Str Modifier<br>
+Attack Damage: 2d10+Str Modifier+2d4 Poison</p>
 </div>

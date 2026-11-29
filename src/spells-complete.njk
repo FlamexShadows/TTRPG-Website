@@ -36,8 +36,8 @@ scripts: [spells-list.js]
 
         <div class="schools-grid">
         {%- for s in schools %}
-            <section class="school-section" id="{{ s.school | slugify }}">
-                <h2 class="school-title">{{ s.school }}</h2>
+            <details class="school-section" id="{{ s.school | slugify }}">
+                <summary><h2 class="school-title">{{ s.school }}</h2></summary>
             {%- for r in s.ranks %}
                 <div class="rank-section">
                     <h3 class="rank-title">{{ r.rank }}</h3>
@@ -48,7 +48,7 @@ scripts: [spells-list.js]
                     </ul>
                 </div>
             {%- endfor %}
-            </section>
+            </details>
         {%- endfor %}
         </div>
     </div>

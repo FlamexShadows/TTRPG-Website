@@ -1636,7 +1636,7 @@ header#main-header::after {
 }
 
 /* ==========================================================================
-   SPELL PAGES (built by Eleventy from src/spells/)
+   SPELL PAGES (built by Eleventy from src/spells/) AND MANEUVER PAGES
    ========================================================================== */
 .stat-block {
     margin: 0 0 18px;

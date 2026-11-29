@@ -9,4 +9,4 @@ requirements: "Sigils, Words of Power"
 duration: "8 Hours"
 concentration: "No"
 ---
-The caster is enveloped in a semi-transparent purple barrier that grants the target 5d6 magic armor and ends one of the following effects. Burning, frozen, paralyzed, or stunned condition.
+You envelop a creature you can see within range in a semi-transparent purple barrier, granting it 5d6 Magical Armor and ending one of the following conditions on it: Burning, Freezing, Paralyzed, or Stunned.

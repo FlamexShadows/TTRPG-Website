@@ -1,12 +1,12 @@
 ---
 name: "Moment's Glance"
 range: "Self"
-ap: "1"
+ap: "2"
 rank: "Minor"
 school: "Chronomancy"
 subtype: "Time"
 requirements: "Words of Power"
-duration: "Instant"
+duration: "1 Minute"
 concentration: "No"
 ---
-The caster glimpses six seconds into the future. The caster rerolls one attack roll, check, or save it just made and must use the new result. This spell cannot be upcast.
+The caster glimpses one minute into the future. The caster rerolls one attack roll, check, or save it just made during the duration of this spell and must use the new result. This spell cannot be upcast.
