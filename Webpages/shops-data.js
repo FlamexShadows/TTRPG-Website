@@ -2163,7 +2163,7 @@ window.SPARKS_SHOPS = {
      "gp": 250,
      "section": "Potions",
      "rarity": "Basic",
-     "desc": "Dragon's Blood\n\nDragon's Blood is a common name for an elixir that grants resistence 5 to an element. A dragon's blood provides resistance to one damage type that affects magical armor for 1 hour."
+     "desc": "Dragon's Blood\n\nDragon's Blood is a common name for an elixir that grants resistance 5 to an element. A dragon's blood provides resistance to one damage type that affects magical armor for 1 hour."
     },
     {
      "name": "Ichor of Prowess",
@@ -2249,7 +2249,7 @@ window.SPARKS_SHOPS = {
      "gp": 50000,
      "section": "Potions",
      "rarity": "Exotic",
-     "desc": "The Hourglass of Timelessness is a powerful magic item that has the ability to manipulate time. It is a small hourglass, made of a shimmering, iridescent material that changes color depending on the angle of the light. The sand within the hourglass is enchanted and flows at a pace that is not determined by the laws of physics.\n\nWhen activated, the Hourglass of Timelessness has the ability to either speed up or slow down time within a specific area. This allows the user to temporarily give themselves or their allies an advantage in battle by giving them more time to react, or to slow down their enemies and make their movements sluggish.\n\nYou chant a command word slow or haste before throwing the hourglass. Any creature unwilling to receive the effects must succssed on a DC 30 Resistence (Mind) check. In a 10 meter cube a clock appears ticking faster or slower depending on the command word granting creatures in its radius the haste or slowed condition."
+     "desc": "The Hourglass of Timelessness is a powerful magic item that has the ability to manipulate time. It is a small hourglass, made of a shimmering, iridescent material that changes color depending on the angle of the light. The sand within the hourglass is enchanted and flows at a pace that is not determined by the laws of physics.\n\nWhen activated, the Hourglass of Timelessness has the ability to either speed up or slow down time within a specific area. This allows the user to temporarily give themselves or their allies an advantage in battle by giving them more time to react, or to slow down their enemies and make their movements sluggish.\n\nYou chant a command word slow or haste before throwing the hourglass. Any creature unwilling to receive the effects must succssed on a DC 30 Resistance (Mind) save. In a 10 meter cube a clock appears ticking faster or slower depending on the command word granting creatures in its radius the haste or slowed condition."
     },
     {
      "name": "Elixir of the Phoenix",
@@ -2824,7 +2824,7 @@ window.SPARKS_SHOPS = {
      "gp": 500,
      "section": "",
      "slot": "Wrists",
-     "desc": "You gain a +2 to Resistence (Physical) checks while wearing these bracers.",
+     "desc": "You gain a +2 to Resistance (Body) saves while wearing these bracers.",
      "power": "Faint",
      "effects": [
       "Resistance (Body) +2"
@@ -2836,7 +2836,7 @@ window.SPARKS_SHOPS = {
      "gp": 2500,
      "section": "",
      "slot": "Wrists",
-     "desc": "You gain a +4 to Resistence (Physical) checks while wearing these bracers.",
+     "desc": "You gain a +4 to Resistance (Body) saves while wearing these bracers.",
      "power": "Faint",
      "effects": [
       "Resistance (Body) +4"
@@ -2848,7 +2848,7 @@ window.SPARKS_SHOPS = {
      "gp": 9000,
      "section": "",
      "slot": "Wrists",
-     "desc": "You gain a +6 to Resistence (Physical) checks while wearing these bracers.",
+     "desc": "You gain a +6 to Resistance (Body) saves while wearing these bracers.",
      "power": "Glimmering",
      "effects": [
       "Resistance (Body) +6"
@@ -2860,7 +2860,7 @@ window.SPARKS_SHOPS = {
      "gp": 500,
      "section": "",
      "slot": "Head",
-     "desc": "You gain a +2 to Resistence (Mind) checks while wearing this headband.",
+     "desc": "You gain a +2 to Resistance (Mind) saves while wearing this headband.",
      "power": "Faint",
      "effects": [
       "Resistance (Mind) +2"
@@ -2872,7 +2872,7 @@ window.SPARKS_SHOPS = {
      "gp": 2500,
      "section": "",
      "slot": "Head",
-     "desc": "You gain a +4 to Resistence (Mind) checks while wearing this headband.",
+     "desc": "You gain a +4 to Resistance (Mind) saves while wearing this headband.",
      "power": "Faint",
      "effects": [
       "Resistance (Mind) +4"
@@ -2884,7 +2884,7 @@ window.SPARKS_SHOPS = {
      "gp": 9000,
      "section": "",
      "slot": "Head",
-     "desc": "You gain a +6 to Resistence (Mind) checks while wearing this headband.",
+     "desc": "You gain a +6 to Resistance (Mind) saves while wearing this headband.",
      "power": "Glimmering",
      "effects": [
       "Resistance (Mind) +6"
@@ -2896,7 +2896,7 @@ window.SPARKS_SHOPS = {
      "gp": 100000,
      "section": "",
      "slot": "Neck",
-     "desc": "For 2 AP once per day, the wearer may utter a prayer to their deity. If the creature is good aligned the creature rolls a percentile die and upon rolling their wits or lower they gain Resistence 40 to unholy and immunity to holy damage for the next minute.",
+     "desc": "For 2 AP once per day, the wearer may utter a prayer to their deity. If the creature is good aligned the creature rolls a percentile die and upon rolling their wits or lower they gain Resistance 40 to unholy and immunity to holy damage for the next minute.",
      "power": "Mythic",
      "effects": [
       "Resist Unholy +40 when your prayer succeeded (1 minute)",
@@ -2909,7 +2909,7 @@ window.SPARKS_SHOPS = {
      "gp": 100000,
      "section": "",
      "slot": "Neck",
-     "desc": "For 2 AP once per day, the wearer may utter a prayer to their deity. If the creature is evil aligned the creature rolls a percentile die and upon rolling their wits or lower they gain Resistence 40 to holy and immunity to unholy damage for the next minute.",
+     "desc": "For 2 AP once per day, the wearer may utter a prayer to their deity. If the creature is evil aligned the creature rolls a percentile die and upon rolling their wits or lower they gain Resistance 40 to holy and immunity to unholy damage for the next minute.",
      "power": "Mythic",
      "effects": [
       "Resist Holy +40 when your prayer succeeded (1 minute)",
@@ -3237,7 +3237,7 @@ window.SPARKS_SHOPS = {
      "gp": 40000,
      "section": "",
      "slot": "Misc",
-     "desc": "While wearing this +3 medium shield any creature that hits you with an attack roll must succssed on a DC 30 Resistence (Physical) check or take 3d4 physical damage.",
+     "desc": "While wearing this +3 medium shield any creature that hits you with an attack roll must succssed on a DC 30 Resistance (Body) save or take 3d4 physical damage.",
      "power": "Legendary",
      "effects": [
       "AC +3",
@@ -3445,7 +3445,7 @@ window.SPARKS_SHOPS = {
      "gp": 60000,
      "section": "",
      "slot": "Wrists",
-     "desc": "While wearing these jade bracelets you are immune to the possessed condition unless you allow it and have a +10 to all Resistence checks against the charmed condition",
+     "desc": "While wearing these jade bracelets you are immune to the possessed condition unless you allow it and have a +10 to all Resistance saves against the charmed condition",
      "power": "Exotic",
      "effects": [
       "Immune Possessed",
@@ -5506,7 +5506,7 @@ window.SPARKS_SHOPS = {
      "price": "15,000 GP",
      "gp": 15000,
      "section": "",
-     "desc": "The house of war grants you precognitive abilites to foresee and crush enemy formations. When you and your allies are outnumbered you gain a +1 bonus on Resistence (Mind) and Resistance (Body) saves and are immune to flanking.",
+     "desc": "The house of war grants you precognitive abilites to foresee and crush enemy formations. When you and your allies are outnumbered you gain a +1 bonus on Resistance (Mind) and Resistance (Body) saves and are immune to flanking.",
      "effects": [
       "Resistance (Mind) +1 when you and your allies are outnumbered",
       "Resistance (Body) +1 when you and your allies are outnumbered",
@@ -5518,7 +5518,7 @@ window.SPARKS_SHOPS = {
      "price": "20,000 GP",
      "gp": 20000,
      "section": "",
-     "desc": "You are blessed by a Apostle of Oana granting you the power of love. When within 10 meters of a spouse you gain 5 Resistence to all damage.",
+     "desc": "You are blessed by a Apostle of Oana granting you the power of love. When within 10 meters of a spouse you gain 5 Resistance to all damage.",
      "effects": [
       "Resist All +5 when within 10 meters of your spouse"
      ]
@@ -6320,7 +6320,7 @@ window.SPARKS_SHOPS = {
      "price": "1,000 GP",
      "gp": 1000,
      "section": "",
-     "desc": "A common poison used to drive a creature mad. Any creature that consumes this must succssed on a Resistence (Physical) check or has its wits lowered by 2d6 for 1d4 hours. A creature who's wits is reduces to 0 becomes stunned for the duration."
+     "desc": "A common poison used to drive a creature mad. Any creature that consumes this must succssed on a Resistance (Body) save or has its wits lowered by 2d6 for 1d4 hours. A creature who's wits is reduces to 0 becomes stunned for the duration."
     },
     {
      "name": "Tonic of Berserk",
@@ -6383,7 +6383,7 @@ window.SPARKS_SHOPS = {
      "price": "150 GP",
      "gp": 150,
      "section": "",
-     "desc": "A poison that when consumed by a creature must make a DC 18 Resistence (Physical) check or take 4d10 poison damage."
+     "desc": "A poison that when consumed by a creature must make a DC 18 Resistance (Body) save or take 4d10 poison damage."
     },
     {
      "name": "Fiend's Cabbage",
