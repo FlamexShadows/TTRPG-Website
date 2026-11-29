@@ -1,12 +1,12 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Glacial Tomb</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
@@ -16,20 +16,26 @@
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Glacial Tomb</h2>
-            <br>
-            <b>Range:</b> 15 Meters<br>
-            <b>AP Cost:</b> 5<br>
-            <b>Spell Rank:</b> Major<br>
-            <b>Class:</b> Hydromancy<br>
-            <b>Subtype:</b> Ice<br>
-            <b>Requirements:</b> Words of Power, Sigils<br>
-            <b>Duration:</b> 1 Minute<br>
-            <b>Concentration:</b> No<br>
-            <p>The caster entombs a creature within range in a coffin of ice. If the creature has no Magical Armor, it must succeed on a Resistance (Body) save or become Pinned inside the ice, taking 3d6 cold damage at the start of each of its turns. The tomb has 30 health and an AC equal to the caster's DC. The tomb can be attacked by other creatures. The target repeats its save at the end of each of its turns.</p>
-        </div>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>Touch</dd></div>
+                <div><dt>AP Cost</dt><dd>4</dd></div>
+                <div><dt>Spell Rank</dt><dd>Grand</dd></div>
+                <div><dt>Class</dt><dd>Hydromancy</dd></div>
+                <div><dt>Subtype</dt><dd>Ice</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power</dd></div>
+                <div><dt>Duration</dt><dd>Permanent</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster targets a creature they can touch, encapsulating it in ice. The creature if it has no magical armor must succeed on a Resistance (Body) save or becomes frozen solid. While frozen the creature has 0 AP. The tomb has 500 health, must remain in an area below the freezing point of water or begin melting, taking 10 damage at the start of each of its turns. This damage can be raised or lowered depending on the temperature difference from the freezing point by the Game Master.</p>
+
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#hydromancy">More Hydromancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

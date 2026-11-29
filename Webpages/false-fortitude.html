@@ -1,40 +1,41 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | False Fortitude</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>False Fortitude</h2>
-            <br>
-            <b>Range:</b>  Self<br>
-            <b>AP Cost:</b>  1<br>
-            <b>Spell Rank:</b>  Minor<br>
-            <b>Class:</b>  Otherworldly<br>
-            <b>Subtype:</b>  Illusion<br>
-            <b>Requirements:</b>  Sigils<br>
-            <b>Duration:</b>  8 Hours<br>
-            <b>Concentration:</b>  No<br>
-            <p> The caster invigorates themselves with an aura of false fortitude appearing as an extremely durable and healthy creature. 
-                When the caster is reduced to 0 health, they instead remain at 1 health. 
-                Any damage that would have reduced them below that 1 health is instead subtracted from their mana.</p>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>Self</dd></div>
+                <div><dt>AP Cost</dt><dd>1</dd></div>
+                <div><dt>Spell Rank</dt><dd>Minor</dd></div>
+                <div><dt>Class</dt><dd>Otherworldly</dd></div>
+                <div><dt>Subtype</dt><dd>Illusion</dd></div>
+                <div><dt>Requirements</dt><dd>Sigils</dd></div>
+                <div><dt>Duration</dt><dd>8 Hours</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster invigorates themselves with an aura of false fortitude appearing as an extremely durable and healthy creature. When the caster is reduced to 0 health, they instead remain at 1 health. Any damage that would have reduced them below that 1 health is instead subtracted from their mana.</p>
 
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#otherworldly">More Otherworldly spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

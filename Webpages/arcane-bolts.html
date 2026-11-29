@@ -1,39 +1,42 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Arcane Bolts</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Arcane Bolts</h2>
-            <br>
-            <b>Range:</b>  15 Meters<br>
-            <b>AP Cost:</b>  4<br>
-            <b>Spell Rank:</b>  Minor<br>
-            <b>Class:</b>  Arcanomancy<br>
-            <b>Subtype:</b>  Destruction <br>
-            <b>Requirements:</b>  Sigils<br>
-            <b>Duration:</b>  Instant<br>
-            <b>Concentration:</b>  No<br>
-            <p> The caster creates 3 beams of condensed mana sending the projectiles to any creatures in range. The bolts automatically hit dealing 1d4+1 magic damage. 
-            <br><br>When upcast the caster doubles the range and adds an additional 2 beams for each tier upcast.</p>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>15 Meters</dd></div>
+                <div><dt>AP Cost</dt><dd>4</dd></div>
+                <div><dt>Spell Rank</dt><dd>Minor</dd></div>
+                <div><dt>Class</dt><dd>Arcanomancy</dd></div>
+                <div><dt>Subtype</dt><dd>Destruction</dd></div>
+                <div><dt>Requirements</dt><dd>Sigils</dd></div>
+                <div><dt>Duration</dt><dd>Instant</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster creates 3 beams of condensed mana sending the projectiles to any creatures in range. The bolts automatically hit dealing 1d4+1 magic damage.</p>
+<p>When upcast the caster doubles the range and adds an additional 2 beams for each tier upcast.</p>
 
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#arcanomancy">More Arcanomancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

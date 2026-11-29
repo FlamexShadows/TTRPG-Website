@@ -1,12 +1,12 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Oath</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
@@ -16,20 +16,26 @@
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Oath</h2>
-            <br>
-            <b>Range:</b> Touch<br>
-            <b>AP Cost:</b> 4<br>
-            <b>Spell Rank:</b> Adept<br>
-            <b>Class:</b> Legimancy<br>
-            <b>Subtype:</b> Decree<br>
-            <b>Requirements:</b> Words of Power, Sigils<br>
-            <b>Duration:</b> 1 Week<br>
-            <b>Concentration:</b> No<br>
-            <p>The caster binds a creature to a single spoken promise of no more than one sentence, sworn aloud as the spell is cast. An unwilling creature must fail a Resistance (Mind) save for the oath to take hold. For the duration, whenever the oathbound creature attempts an action that breaks its promise, it must succeed on a Resistance (Mind) save or the action fails, its AP for that action is wasted, and it takes 2d8 psychic damage as the oath tightens. The oath ends early if the caster releases it or dies.</p>
-        </div>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>Touch</dd></div>
+                <div><dt>AP Cost</dt><dd>4</dd></div>
+                <div><dt>Spell Rank</dt><dd>Adept</dd></div>
+                <div><dt>Class</dt><dd>Legimancy</dd></div>
+                <div><dt>Subtype</dt><dd>Decree</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power, Sigils</dd></div>
+                <div><dt>Duration</dt><dd>1 Week</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster binds a creature to a single spoken promise of no more than one sentence, sworn aloud as the spell is cast. An unwilling creature must fail a Resistance (Mind) save for the oath to take hold. For the duration, whenever the oathbound creature attempts an action that breaks its promise, it must succeed on a Resistance (Mind) save or the action fails, its AP for that action is wasted, and it takes 2d8 psychic damage as the oath tightens. The oath ends early if the caster releases it or dies.</p>
+
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#legimancy">More Legimancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

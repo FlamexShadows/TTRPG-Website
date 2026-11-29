@@ -1,37 +1,41 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Steal Genetic Sequence</title>
+    <title>Sparks | Steal Genetic Sequence</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-         
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Steal Genetic Sequence</h2>
-            <br>
-            <b>Casting Time:</b> 12 Hours<br>
-            <b>Spell Rank:</b> Major<br>
-            <b>Class:</b> Biomancy<br>
-            <b>Subtype:</b> Fleshcraft <br>
-            <b>Range:</b> Touch<br>
-            <b>Requirements:</b> Words of Power, Sigils, Piece of a dead creature<br>
-            <b>Duration:</b> 1 Week<br>
-            <b>Concentration:</b> Yes<br><br>
-            <p>The caster uses part of a dead creature consuming its flesh gaining one of the monster's abilities for the duration of the spell. </p>
-            
-        </div>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>Touch</dd></div>
+                <div><dt>Casting Time</dt><dd>12 Hours</dd></div>
+                <div><dt>Spell Rank</dt><dd>Major</dd></div>
+                <div><dt>Class</dt><dd>Biomancy</dd></div>
+                <div><dt>Subtype</dt><dd>Fleshcraft</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power, Sigils, Piece of a dead creature</dd></div>
+                <div><dt>Duration</dt><dd>1 Week</dd></div>
+                <div><dt>Concentration</dt><dd>Yes</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster uses part of a dead creature consuming its flesh gaining one of the monster's abilities for the duration of the spell.</p>
+
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#biomancy">More Biomancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

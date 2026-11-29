@@ -1,46 +1,50 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Mutate</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Mutate</h2>
-            <br>
-            <b>Range:</b>  Touch<br>
-            <b>Casting Time:</b>  10 Minutes<br>
-            <b>Spell Rank:</b>  Minor<br>
-            <b>Class:</b>  Biomancy<br>
-            <b>Subtype:</b>  Fleshcraft<br>
-            <b>Requirements:</b>  Words of Power, Sigils, 2 Mutagen<br>
-            <b>Duration:</b>  Permanent<br>
-            <b>Concentration:</b>  No<br>
-            <p> The caster touches a creature as it grows one of the following choices of the casters choosing. 
-                A creature cannot have more than one mutation at a time. 
-                These mutations can appear in any way the caster desires. 
-                <br><br>Thicken Skin<br> The target gains resistance 5 to physical damage. 
-                <br><br> Noxious Blood <br>Whenever a creature strikes the target with a melee attack the creature takes 1d6 poison damage. 
-                <br><br>Dense Body <br>The target counts as one size larger for the purpose of overpower checks. 
-                <br><br>Gill Growth <br>The target gains the ability to breathe underwater. 
-                
-                <br><br>Players may create thier own mutations to be used but should not be more powerful than any of the listed options or replicate the effects of a higher level spell.</p>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>Touch</dd></div>
+                <div><dt>Casting Time</dt><dd>10 Minutes</dd></div>
+                <div><dt>Spell Rank</dt><dd>Minor</dd></div>
+                <div><dt>Class</dt><dd>Biomancy</dd></div>
+                <div><dt>Subtype</dt><dd>Fleshcraft</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power, Sigils, 2 Mutagen</dd></div>
+                <div><dt>Duration</dt><dd>Permanent</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster touches a creature as it grows one of the following choices of the casters choosing. A creature cannot have more than one mutation at a time. These mutations can appear in any way the caster desires.</p>
+<p>Thicken Skin<br>
+The target gains resistance 5 to a physical damage type of the caster's choice.</p>
+<p>Noxious Blood <br>
+Whenever a creature strikes the target with a melee attack the creature takes 1d6 poison damage.</p>
+<p>Dense Body <br>
+The target counts as one size larger for the purpose of overpower checks.</p>
+<p>Gill Growth <br>
+The target gains the ability to breathe underwater.</p>
+<p>Players may create thier own mutations to be used but should not be more powerful than any of the listed options or replicate the effects of a higher level spell.</p>
 
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#biomancy">More Biomancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

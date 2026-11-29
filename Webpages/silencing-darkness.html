@@ -1,39 +1,41 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Silencing Darkness</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Silencing Darkness</h2>
-            <br>
-            <b>Range:</b>  15 meters<br>
-            <b>AP Cost:</b>  4<br>
-            <b>Spell Rank:</b>  Adept<br>
-            <b>Class:</b>  Tenemancy<br>
-            <b>Subtype:</b>  Umbra<br>
-            <b>Requirements:</b>  Words of Power, Sigils<br>
-            <b>Duration:</b>  10 minutes<br>
-            <b>Concentration:</b>  No<br>
-            <p> This spell functions as Dimming but no sound can be created or pass through the darkness. 
-                Any creature inside the darkness is silenced.</p>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>15 meters</dd></div>
+                <div><dt>AP Cost</dt><dd>4</dd></div>
+                <div><dt>Spell Rank</dt><dd>Adept</dd></div>
+                <div><dt>Class</dt><dd>Tenemancy</dd></div>
+                <div><dt>Subtype</dt><dd>Umbra</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power, Sigils</dd></div>
+                <div><dt>Duration</dt><dd>10 minutes</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>This spell functions as Dimming but no sound can be created or pass through the darkness. Any creature inside the darkness is silenced.</p>
 
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#tenemancy">More Tenemancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

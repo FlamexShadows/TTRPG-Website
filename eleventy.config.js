@@ -20,6 +20,7 @@ export default function (eleventyConfig) {
     fs.readdirSync(SPELLS).filter((f) => f.endsWith(".md")).map((f) => f.replace(/\.md$/, ".html"))
   );
   built.add("spells-complete.html");
+  for (const f of fs.readdirSync("src/static")) built.add(f); // copied into Webpages/ by npm run spells
   for (const entry of fs.readdirSync(PAGES, { withFileTypes: true })) {
     if (entry.name.startsWith(".") || entry.name.startsWith("_")) continue; // .vscode, _archive
     if (entry.isFile() && built.has(entry.name)) continue;

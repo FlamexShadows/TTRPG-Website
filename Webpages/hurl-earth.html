@@ -1,40 +1,41 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Hurl Earth</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Hurl Earth</h2>
-            <br>
-            <b>Range:</b>  20 Meters<br>
-            <b>AP Cost:</b>  2<br>
-            <b>Spell Rank:</b>  Minor<br>
-            <b>Class:</b>   Geomancy<br>
-            <b>Subtype:</b>  Rock<br>
-            <b>Requirements:</b>  Words of Power<br>
-            <b>Duration:</b>  Instant<br>
-            <b>Concentration:</b>  No<br>
-            <p> The caster magically tears a ball of earth from the soil hurling it at a target within the range of the spell. 
-                The caster rolls an attack against the target. On a hit, the creature takes 3d6 earth damage. 
-                If the target has no magical armor it must succeed on a Resistance (Body) save or become slowed until the end of its next turn.</p>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>20 Meters</dd></div>
+                <div><dt>AP Cost</dt><dd>2</dd></div>
+                <div><dt>Spell Rank</dt><dd>Minor</dd></div>
+                <div><dt>Class</dt><dd>Geomancy</dd></div>
+                <div><dt>Subtype</dt><dd>Rock</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power</dd></div>
+                <div><dt>Duration</dt><dd>Instant</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster magically tears a ball of earth from the soil hurling it at a target within the range of the spell. The caster rolls an attack against the target. On a hit, the creature takes 3d6 earth damage. If the target has no magical armor it must succeed on a Resistance (Body) save or become slowed until the end of its next turn.</p>
 
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#geomancy">More Geomancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

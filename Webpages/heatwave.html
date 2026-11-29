@@ -1,39 +1,41 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Heatwave</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Heatwave</h2>
-            <br>
-            <b>Range:</b>  10 Kilometers<br>
-            <b>AP Cost:</b>  2<br>
-            <b>Spell Rank:</b>  Grand<br>
-            <b>Class:</b>  Pyromancy<br>
-            <b>Subtype:</b>  Ash<br>
-            <b>Requirements:</b>  Words of Power<br>
-            <b>Duration:</b>  1 Day<br>
-            <b>Concentration:</b>  Yes<br>
-            <p> The caster creates a wave of scorching heat that exhausts creatures within range exposed to its effects. 
-                Any creature that spends 10 minutes unprotected from the heat must succeed on an Resistance (Body) save or become exhausted.</p>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>10 Kilometers</dd></div>
+                <div><dt>AP Cost</dt><dd>2</dd></div>
+                <div><dt>Spell Rank</dt><dd>Grand</dd></div>
+                <div><dt>Class</dt><dd>Pyromancy</dd></div>
+                <div><dt>Subtype</dt><dd>Ash</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power</dd></div>
+                <div><dt>Duration</dt><dd>1 Day</dd></div>
+                <div><dt>Concentration</dt><dd>Yes</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster creates a wave of scorching heat that exhausts creatures within range exposed to its effects. Any creature that spends 10 minutes unprotected from the heat must succeed on an Resistance (Body) save or become exhausted.</p>
 
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#pyromancy">More Pyromancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

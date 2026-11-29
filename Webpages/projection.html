@@ -1,40 +1,41 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Projection</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Projection</h2>
-            <br>
-            <b>Range:</b>  Self<br>
-            <b>AP Cost:</b>  1 Hour<br>
-            <b>Spell Rank:</b>  Adept<br>
-            <b>Class:</b>  Pneumamancy<br>
-            <b>Subtype:</b>  Manipulation<br>
-            <b>Requirements:</b>  Words of Power, Incense<br>
-            <b>Duration:</b>  10 Hours<br>
-            <b>Concentration:</b>  Yes<br>
-            <p> The caster performs a 1-hour long ritual that when completed ejects their soul from their vessel. 
-                For the next 10 hours, the caster's soul walks the border world. 
-                While in the border world, it cannot see further than 30 meters, interact with the material world or its body, and cannot be perceived by any creature without Supernatural or True Vision.</p>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>Self</dd></div>
+                <div><dt>AP Cost</dt><dd>1 Hour</dd></div>
+                <div><dt>Spell Rank</dt><dd>Adept</dd></div>
+                <div><dt>Class</dt><dd>Pneumamancy</dd></div>
+                <div><dt>Subtype</dt><dd>Manipulation</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power, Incense</dd></div>
+                <div><dt>Duration</dt><dd>10 Hours</dd></div>
+                <div><dt>Concentration</dt><dd>Yes</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster performs a 1-hour long ritual that when completed ejects their soul from their vessel. For the next 10 hours, the caster's soul walks the border world. While in the border world, it cannot see further than 30 meters, interact with the material world or its body, and cannot be perceived by any creature without Supernatural or True Vision.</p>
 
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#pneumamancy">More Pneumamancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

@@ -1,41 +1,43 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Demiplane</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
+<div class="main-content">
+        <article class="content-panel spell">
+            <h2>Demiplane</h2>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>5 Meters</dd></div>
+                <div><dt>Casting Time</dt><dd>10 Minutes</dd></div>
+                <div><dt>Spell Rank</dt><dd>Grand</dd></div>
+                <div><dt>Class</dt><dd>Chronomancy</dd></div>
+                <div><dt>Subtype</dt><dd>Dimension</dd></div>
+                <div><dt>Requirements</dt><dd>Sigils</dd></div>
+                <div><dt>Duration</dt><dd>1 Hour</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>Amongst the most powerful spells a caster can evoke is to create a demi-plane. The caster opens a portal to a small plane of their possession called a demi-plane. The demi-plane is a 1-kilometer space that can be arranged, decorated, and customized to the caster's will. Inside the demi-plane are 100 servants that follow the caster's orders. The servants may only perform small unskilled tasks. A caster may control up to 2 demi planes at a time. If a 3rd is created the caster's first demi-plane is destroyed to make room for the 3rd.</p>
+<p>Time: The caster may alter the flow of time inside a demiplane. This may be sped up or slowed down upon its creation and cannot be changed.<br>
+Gravity: The gravity in the demiplane can be altered. This gravity can be increased or decreased<br>
+Objects created in the demiplane created by its casting are incapable of leaving.</p>
 
-            <h2>Name: Demiplane</h2>
-            <br>
-            <b>Casting Time:</b> 10 Minutes<br>
-            <b>Spell Rank:</b> Grand<br>
-            <b>Class:</b> Chronomancy<br>
-            <b>Subtype:</b> Dimension<br>
-            <b>Range:</b> 5 Meters<br>
-            <b>Requirements:</b> Sigils<br>
-            <b>Duration:</b> 1 Hour<br><br>
-            <p>Amongst the most powerful spells a caster can evoke is to create a demi-plane. The caster opens a portal to a small plane of their possession called a demi-plane. The demi-plane is a 1-kilometer space that can be arranged, decorated, and customized to the caster's will. Inside the demi-plane are 100 servants that follow the caster's orders. The servants may only perform small unskilled tasks. A caster may control up to 2 demi planes at a time. If a 3rd is created the caster's first demi-plane is destroyed to make room for the 3rd.<br><br>
-            Time: The caster may alter the flow of time inside a demiplane. This may be sped up or slowed down upon its creation and cannot be changed.<br>
-            Gravity: The gravity in the demiplane can be altered. This gravity can be increased or decreased<br>
-            Objects created in the demiplane created by its casting are incapable of leaving.
-            </p>
-
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#chronomancy">More Chronomancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

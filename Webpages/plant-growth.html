@@ -1,40 +1,41 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Plant Growth</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Plant Growth</h2>
-            <br>
-            <b>Range:</b>  Touch<br>
-            <b>Casting Time:</b>  1 Minute<br>
-            <b>Spell Rank:</b>  Minor<br>
-            <b>Class:</b>  Nature<br>
-            <b>Subtype:</b>  Nurture<br>
-            <b>Requirements:</b>  Words of Power<br>
-            <b>Duration:</b>  Instant<br>
-            <b>Concentration:</b>  No<br>
-            <p> The caster touches soil enriching it with nutrients allowing for plants to flourish. 
-                In a 100 Meter radius the soil is now enriched. Plants in the area are enriched allowing them to grow. 
-                All poisonous plants in the area become safe for consumption for all creatures.</p>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>Touch</dd></div>
+                <div><dt>Casting Time</dt><dd>1 Minute</dd></div>
+                <div><dt>Spell Rank</dt><dd>Minor</dd></div>
+                <div><dt>Class</dt><dd>Nature</dd></div>
+                <div><dt>Subtype</dt><dd>Nurture</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power</dd></div>
+                <div><dt>Duration</dt><dd>Instant</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster touches soil enriching it with nutrients allowing for plants to flourish. In a 100 Meter radius the soil is now enriched. Plants in the area are enriched allowing them to grow. All poisonous plants in the area become safe for consumption for all creatures.</p>
 
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#nature">More Nature spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

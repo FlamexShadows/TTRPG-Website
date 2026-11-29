@@ -1,12 +1,12 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Merged Monstrosity</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
@@ -16,20 +16,27 @@
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Merged Monstrosity</h2>
-            <br>
-            <b>Range:</b> 10 Meters<br>
-            <b>AP Cost:</b> 6<br>
-            <b>Spell Rank:</b> Adept<br>
-            <b>Class:</b> Necromancy<br>
-            <b>Subtype:</b> Puppetry<br>
-            <b>Requirements:</b> Words of Power, Sigils, An obsidian skull worth at least 750 gold, Mimic Life<br>
-            <b>Duration:</b> 1 Hour<br>
-            <b>Concentration:</b> No<br>
-            <p>The caster calls still-warm bones and cold flesh to combine into a merged beast. This creature uses the same stats as undead raised by Mimic Life cast at the same tier and gains a trait from each of the creatures used as an undead.</p>
-        </div>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>10 Meters</dd></div>
+                <div><dt>AP Cost</dt><dd>6</dd></div>
+                <div><dt>Spell Rank</dt><dd>Adept</dd></div>
+                <div><dt>Class</dt><dd>Necromancy</dd></div>
+                <div><dt>Subtype</dt><dd>Puppetry</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power, Sigils, An obsidian skull worth at least 750 gold, Mimic Life</dd></div>
+                <div><dt>Duration</dt><dd>1 Hour</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster calls still-warm bones and cold flesh to combine into a merged beast. This creature uses the same stats as undead raised by Mimic Life cast at the same tier and gains a trait from each of the creatures used as an undead.</p>
+<p>Using Merged Monstrosity requires an additional 5 Mana to cast.</p>
+
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#necromancy">More Necromancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

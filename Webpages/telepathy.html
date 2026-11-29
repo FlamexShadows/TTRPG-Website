@@ -1,39 +1,41 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Telepathy</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Telepathy</h2>
-            <br>
-            <b>Range:</b>  10 Meters<br>
-            <b>Casting Time:</b>  10 Minutes<br>
-            <b>Spell Rank:</b>  Adept<br>
-            <b>Class:</b>  Arcanomancy<br>
-            <b>Subtype:</b>  Divination<br>
-            <b>Requirements:</b>  Sigils<br>
-            <b>Duration:</b>  1 Hour<br>
-            <b>Concentration:</b>  No<br>
-            <p> The caster picks up to 5 creatures within range and grants them telepathy. 
-                Each creature that has this telepathy can only communicate with creatures they share a language with.</p>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>10 Meters</dd></div>
+                <div><dt>Casting Time</dt><dd>10 Minutes</dd></div>
+                <div><dt>Spell Rank</dt><dd>Adept</dd></div>
+                <div><dt>Class</dt><dd>Arcanomancy</dd></div>
+                <div><dt>Subtype</dt><dd>Divination</dd></div>
+                <div><dt>Requirements</dt><dd>Sigils</dd></div>
+                <div><dt>Duration</dt><dd>1 Hour</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster picks up to 5 creatures within range and grants them telepathy. Each creature that has this telepathy can only communicate with creatures they share a language with.</p>
 
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#arcanomancy">More Arcanomancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

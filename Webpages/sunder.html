@@ -1,39 +1,41 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Sunder</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Sunder</h2>
-            <br>
-            <b>Range:</b> 10 Meters<br>
-            <b>AP Cost:</b>  3<br>
-            <b>Spell Rank:</b> Minor<br>
-            <b>Class:</b> Pneumamancy<br>
-            <b>Subtype:</b> Severance<br>
-            <b>Requirements:</b> Sigils, Words of Power<br>
-            <b>Duration:</b> Instant<br>
-            <b>Concentration:</b> No<br>
-            <p>The caster targets one creature within range sending a translucent wave of magical force to the target creature. 
-                The creature must succeed on a Resistance (Mind) save or take 3d6 magic damage.</p>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>10 Meters</dd></div>
+                <div><dt>AP Cost</dt><dd>3</dd></div>
+                <div><dt>Spell Rank</dt><dd>Minor</dd></div>
+                <div><dt>Class</dt><dd>Pneumamancy</dd></div>
+                <div><dt>Subtype</dt><dd>Severance</dd></div>
+                <div><dt>Requirements</dt><dd>Sigils, Words of Power</dd></div>
+                <div><dt>Duration</dt><dd>Instant</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster targets one creature within range sending a translucent wave of magical force to the target creature. The creature must succeed on a Resistance (Mind) save or take 3d6 magic damage.</p>
 
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#pneumamancy">More Pneumamancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

@@ -1,40 +1,41 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Gust</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Gust</h2>
-            <br>
-            <b>Range:</b>  10<br>
-            <b>AP Cost:</b>  2<br>
-            <b>Spell Rank:</b>  Minor<br>
-            <b>Class:</b>  Aeromancy<br>
-            <b>Subtype:</b>  Wind<br>
-            <b>Requirements:</b>  Words of Power, SIgils<br>
-            <b>Duration:</b>  Instant<br>
-            <b>Concentration:</b>  No<br>
-            <p> The caster creates a gust of wind on a 2-meter radius within range. 
-                Any open flames in the area are snuffed out and creatures with the burning condition are no longer burning. 
-                Any creature within the area must succeed on a Balance check or be knocked down.</p>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>10</dd></div>
+                <div><dt>AP Cost</dt><dd>2</dd></div>
+                <div><dt>Spell Rank</dt><dd>Minor</dd></div>
+                <div><dt>Class</dt><dd>Aeromancy</dd></div>
+                <div><dt>Subtype</dt><dd>Wind</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power, SIgils</dd></div>
+                <div><dt>Duration</dt><dd>Instant</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster creates a gust of wind on a 2-meter radius within range. Any open flames in the area are snuffed out and creatures with the burning condition are no longer burning. Any creature within the area must succeed on a Balance check or be knocked down.</p>
 
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#aeromancy">More Aeromancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

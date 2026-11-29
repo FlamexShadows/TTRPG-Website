@@ -1,39 +1,41 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Lightning Spear</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Lightning Spear</h2>
-            <br>
-            <b>Range:</b>  5 meters<br>
-            <b>AP Cost:</b>  3<br>
-            <b>Spell Rank:</b>  Adept<br>
-            <b>Class:</b>  Aeromancy<br>
-            <b>Subtype:</b>  Lightning<br>
-            <b>Requirements:</b>  Sigils, Words of Power<br>
-            <b>Duration:</b>  Instant<br>
-            <b>Concentration:</b>  No<br>
-            <p> The caster conjures a spear of lightning and hurls it at a target within range. 
-                The target must succeed on a Evasion save or take 3d4 air damage and become stunned until the end of their next turn.</p>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>5 meters</dd></div>
+                <div><dt>AP Cost</dt><dd>3</dd></div>
+                <div><dt>Spell Rank</dt><dd>Adept</dd></div>
+                <div><dt>Class</dt><dd>Aeromancy</dd></div>
+                <div><dt>Subtype</dt><dd>Lightning</dd></div>
+                <div><dt>Requirements</dt><dd>Sigils, Words of Power</dd></div>
+                <div><dt>Duration</dt><dd>Instant</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster conjures a spear of lightning and hurls it at a target within range. The target must succeed on a Evasion save or take 3d4 air damage and become stunned until the end of their next turn.</p>
 
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#aeromancy">More Aeromancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

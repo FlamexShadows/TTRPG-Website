@@ -1,12 +1,12 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Fault Line</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
@@ -16,20 +16,26 @@
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Fault Line</h2>
-            <br>
-            <b>Range:</b> 20 Meters<br>
-            <b>AP Cost:</b> 5<br>
-            <b>Spell Rank:</b> Major<br>
-            <b>Class:</b> Geomancy<br>
-            <b>Subtype:</b> Earth<br>
-            <b>Requirements:</b> Words of Power, Sigils<br>
-            <b>Duration:</b> Instant<br>
-            <b>Concentration:</b> No<br>
-            <p>The ground splits in a line 15 meters long and 2 meters wide from a point within range. Each creature in the line must make an Evasion save. On a failure a creature takes 4d6 bludgeoning damage and falls 3 meters into the fissure, becoming Pinned until it climbs free. On a success a creature takes half damage and moves to the nearest edge. The fissure remains as difficult terrain.</p>
-        </div>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>20 Meters</dd></div>
+                <div><dt>AP Cost</dt><dd>5</dd></div>
+                <div><dt>Spell Rank</dt><dd>Major</dd></div>
+                <div><dt>Class</dt><dd>Geomancy</dd></div>
+                <div><dt>Subtype</dt><dd>Earth</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power, Sigils</dd></div>
+                <div><dt>Duration</dt><dd>Instant</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The ground splits in a line 15 meters long and 2 meters wide from a point within range. Each creature in the line must make an Evasion save. On a failure a creature takes 10d6 bludgeoning damage and falls 10 meters into the fissure, becoming Pinned until it climbs free. On a success a creature takes half damage and moves to the nearest edge. The fissure remains as difficult terrain.</p>
+
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#geomancy">More Geomancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

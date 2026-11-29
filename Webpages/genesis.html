@@ -1,39 +1,41 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Genesis</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Genesis</h2>
-            <br>
-            <b>Range:</b>  Self<br>
-            <b>Casting Time:</b>  24 Hours<br>
-            <b>Spell Rank:</b>  Grand<br>
-            <b>Class:</b>  Pneumamancy<br>
-            <b>Subtype:</b>  Manipulation<br>
-            <b>Requirements:</b>  Words of Power, Soul gem<br>
-            <b>Duration:</b>  Instant<br>
-            <b>Concentration:</b>  No<br>
-            <p> The caster restores creatures they have met personally or frees a soul held within a soul gem they used while casting this spell. 
-                The gem can be broken by the caster with no check required freeing the soul into the cosmos allowing it to inhabit a body.</p>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>Self</dd></div>
+                <div><dt>Casting Time</dt><dd>24 Hours</dd></div>
+                <div><dt>Spell Rank</dt><dd>Grand</dd></div>
+                <div><dt>Class</dt><dd>Pneumamancy</dd></div>
+                <div><dt>Subtype</dt><dd>Manipulation</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power, Soul gem</dd></div>
+                <div><dt>Duration</dt><dd>Instant</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster restores creatures they have met personally or frees a soul held within a soul gem they used while casting this spell. The gem can be broken by the caster with no check required freeing the soul into the cosmos allowing it to inhabit a body.</p>
 
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#pneumamancy">More Pneumamancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

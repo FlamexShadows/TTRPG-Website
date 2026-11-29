@@ -1,12 +1,12 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Hivemind Spawn</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
@@ -16,20 +16,26 @@
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Hivemind Spawn</h2>
-            <br>
-            <b>Range:</b> Self<br>
-            <b>AP Cost:</b> 6<br>
-            <b>Spell Rank:</b> Major<br>
-            <b>Class:</b> Biomancy<br>
-            <b>Subtype:</b> Fleshcraft<br>
-            <b>Requirements:</b> Words of Power, Sigils, 1 Mutagen<br>
-            <b>Duration:</b> 1 Hour<br>
-            <b>Concentration:</b> No<br>
-            <p>The caster grows a small, chittering drone from its own flesh that detaches and obeys its will. The drone has health equal to the caster's casting modifier, moves 8 meters per AP spent by the caster, and shares its senses with the caster at all times. The drone dissolves into ichor when the spell ends or when reduced to 0 health.</p>
-        </div>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>Self</dd></div>
+                <div><dt>AP Cost</dt><dd>6</dd></div>
+                <div><dt>Spell Rank</dt><dd>Major</dd></div>
+                <div><dt>Class</dt><dd>Biomancy</dd></div>
+                <div><dt>Subtype</dt><dd>Fleshcraft</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power, Sigils, 1 Mutagen</dd></div>
+                <div><dt>Duration</dt><dd>1 Hour</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster grows a small, chittering drone from its own flesh that detaches and obeys its will. The drone has health equal to the caster's casting modifier, moves 8 meters per AP spent by the caster, and shares its senses with the caster at all times. The drone dissolves into ichor when the spell ends or when reduced to 0 health.</p>
+
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#biomancy">More Biomancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

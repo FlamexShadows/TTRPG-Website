@@ -1,39 +1,41 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sparks |  Slow</title>
+    <title>Sparks | Slow</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
+<div class="main-content">
+        <article class="content-panel spell">
+            <h2>Slow</h2>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>10 Meters</dd></div>
+                <div><dt>AP Cost</dt><dd>3</dd></div>
+                <div><dt>Spell Rank</dt><dd>Minor</dd></div>
+                <div><dt>Class</dt><dd>Chronomancy</dd></div>
+                <div><dt>Subtype</dt><dd>Time</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power, An Hourglass worth 100 GP</dd></div>
+                <div><dt>Duration</dt><dd>1 Minute</dd></div>
+                <div><dt>Concentration</dt><dd>Yes</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster distorts time on a target within range. If the creature has no magical armor must succeed on a Resistance (Body) save or become slowed.</p>
 
-            <h2> Slow</h2>
-            <br>
-            <b>Range:</b>  10 Meters<br>
-            <b>AP Cost:</b>  3<br>
-            <b>Spell Rank:</b>  Minor<br>
-            <b>Class:</b>  Chronomancy<br>
-            <b>Subtype:</b>  Time<br>
-            <b>Requirements:</b>  Words of Power, An Hourglass worth 100 GP<br>
-            <b>Duration:</b>  1 Minute<br>
-            <b>Concentration:</b>  Yes<br>
-            <p> The caster distorts time on a target within range. 
-                If the creature has no magical armor must succeed on a Resistance (Body) save or become slowed.</p>
-
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#chronomancy">More Chronomancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

@@ -1,46 +1,42 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Imprison Essence</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Imprison Essence</h2>
-            <br>
-            <b>Range:</b> Touch<br>
-            <b>Casting Time:</b> Reaction<br>
-            <b>Spell Rank:</b> Major<br>
-            <b>Class:</b> Pneumamancy<br>
-            <b>Subtype:</b> Severance<br>
-            <b>Requirements:</b> Words of Power, A soul gem worth 1000 GP<br>
-            <b>Duration:</b> Permanent<br>
-            <b>Concentration:</b> No<br>
-            <p>The caster attempts to imprison a creature's soul that was killed within the same turn that isn't severed into a soul gem. 
-        The target must succeed on a Resistance (Mind) save or have its soul imprisoned in the gem. 
-While imprisoned the creature's soul cannot be freed unless the gem is dispelled, broken, or the soul is replaced by a Genesis spell or freed by a wishing upon a star.  
-While holding a soul gem with an imprisoned essence the wielder gains a bonus 10 true armor (to a maximum of 100). 
-If this true armor is reduced to 0 the gem shatters and the essence is freed.</p>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>Touch</dd></div>
+                <div><dt>Casting Time</dt><dd>Reaction</dd></div>
+                <div><dt>Spell Rank</dt><dd>Major</dd></div>
+                <div><dt>Class</dt><dd>Pneumamancy</dd></div>
+                <div><dt>Subtype</dt><dd>Severance</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power, A soul gem worth 1000 GP</dd></div>
+                <div><dt>Duration</dt><dd>Permanent</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster attempts to imprison a creature's soul that was killed within the same turn that isn't severed into a soul gem. The target must succeed on a Resistance (Mind) save or have its soul imprisoned in the gem. While imprisoned the creature's soul cannot be freed unless the gem is dispelled, broken, or the soul is replaced by a Genesis spell or freed by a wishing upon a star. While holding a soul gem with an imprisoned essence the wielder gains a bonus 10 true armor (to a maximum of 100). If this true armor is reduced to 0 the gem shatters and the essence is freed.</p>
+<p>The caster who made the Soul Gem may speak to the imprisoned essence. The soul is under no obligation to tell the truth or even speak. But if the soul does lie while in the gem the caster knows.</p>
 
-            <p>
-The caster who made the Soul Gem may speak to the imprisoned essence. 
-The soul is under no obligation to tell the truth or even speak. But if the soul does lie while in the gem the caster knows.</p>
-
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#pneumamancy">More Pneumamancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

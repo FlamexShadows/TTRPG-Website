@@ -1,38 +1,41 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sphere of Agony</title>
+    <title>Sparks | Sphere of Agony</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Sphere of Agony</h2>
-            <br>
-            <b>AP Cost:</b> 4<br>
-            <b>Spell Rank:</b> Minor<br>
-            <b>Class:</b> Demonology<br>
-            <b>Subtype:</b> Torment <br>
-            <b>Range:</b> Self<br>
-            <b>Requirements:</b> Words of Power, Sigils<br>
-            <b>Duration:</b> 1 Minute<br>
-            <b>Concentration:</b> Yes<br><br>
-            <p>The caster creates a sphere around themselves that emits the cries of tormented souls that can be 
-                heard up to 50 meters away. The souls spread their agony to all creature within the 1 meter of the caster. 
-                Any creatures that starts their turn or enters its range has spectral hands lash out clawing them. 
-                The target must make a Evasion save or take 1d6 unholy damage and 1d6 slashing damage.</p>
-    
-    </div></div>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>Self</dd></div>
+                <div><dt>AP Cost</dt><dd>4</dd></div>
+                <div><dt>Spell Rank</dt><dd>Minor</dd></div>
+                <div><dt>Class</dt><dd>Demonology</dd></div>
+                <div><dt>Subtype</dt><dd>Torment</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power, Sigils</dd></div>
+                <div><dt>Duration</dt><dd>1 Minute</dd></div>
+                <div><dt>Concentration</dt><dd>Yes</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster creates a sphere around themselves that emits the cries of tormented souls that can be heard up to 50 meters away. The souls spread their agony to all creatures within 1 meter of the caster. Any creature that starts its turn in or enters its range has spectral hands lash out clawing them. The target must make an Evasion save or take 1d6 unholy damage and 1d6 slashing damage.</p>
+
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#demonology">More Demonology spells</a></p>
+        </article>
+    </div>
+
 </body>
 </html>

@@ -1,40 +1,41 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Columns of Fire</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Columns of Fire</h2>
-            <br>
-            <b>Range:</b>  20 Meters<br>
-            <b>AP Cost:</b>  5<br>
-            <b>Spell Rank:</b>  Adept<br>
-            <b>Class:</b>  Pyromancy<br>
-            <b>Subtype:</b>  Flame<br>
-            <b>Requirements:</b>  Words of Power, Sulfur<br>
-            <b>Duration:</b>  Instant<br>
-            <b>Concentration:</b>  No<br>
-            <p> The caster creates up to 5 pillars of fire that erupt from the ground. 
-                The caster chooses five 1 meter points of their choice within range. 
-                Any creature that is standing in the area must succeed on an Evasion save or take 6d10 fire damage.</p>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>20 Meters</dd></div>
+                <div><dt>AP Cost</dt><dd>5</dd></div>
+                <div><dt>Spell Rank</dt><dd>Adept</dd></div>
+                <div><dt>Class</dt><dd>Pyromancy</dd></div>
+                <div><dt>Subtype</dt><dd>Flame</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power, Sulfur</dd></div>
+                <div><dt>Duration</dt><dd>Instant</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster creates up to 5 pillars of fire that erupt from the ground. The caster chooses five 1 meter points of their choice within range. Any creature that is standing in the area must succeed on an Evasion save or take 6d10 fire damage.</p>
 
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#pyromancy">More Pyromancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

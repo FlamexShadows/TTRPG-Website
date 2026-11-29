@@ -1,39 +1,41 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Venomous Sludge</title>
+    <title>Sparks | Venomous Sludge</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-         
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Venomous Sludge</h2>
-            <br>
-            <b>AP Cost:</b> 4<br>
-            <b>Spell Rank:</b> Minor<br>
-            <b>Class:</b> Biomancy<br>
-            <b>Subtype:</b> Evolution <br>
-            <b>Range:</b> 10 Meters<br>
-            <b>Requirements:</b> Words of Power, Sigils, 1 Mutagen<br>
-            <b>Duration:</b> 10 Minutes<br>
-            <b>Concentration:</b> No<br><br>
-            <p>The caster coats a willing creature a thick venomous mucus. Any creature that makes a melee attack against the target must succeed on 
-                a Evasion save or take 2d6 poison damage. 
-                Any creature that swallows the target when covered must succeed on a Resistance (Body) save or be forced to regurgitate the caster. </p>
-                
-        </div>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>10 Meters</dd></div>
+                <div><dt>AP Cost</dt><dd>4</dd></div>
+                <div><dt>Spell Rank</dt><dd>Minor</dd></div>
+                <div><dt>Class</dt><dd>Biomancy</dd></div>
+                <div><dt>Subtype</dt><dd>Evolution</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power, Sigils, 1 Mutagen</dd></div>
+                <div><dt>Duration</dt><dd>10 Minutes</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster coats a willing creature in a thick venomous mucus. Any creature that makes a melee attack against the target must succeed on an Evasion save or take 2d6 poison damage. Any creature that starts its turn having swallowed the target must succeed on a Resistance (Body) save or become nauseated.</p>
+
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#biomancy">More Biomancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

@@ -6,7 +6,8 @@
   "type": "module",
   "scripts": {
     "start": "eleventy --serve",
-    "build": "eleventy"
+    "build": "eleventy",
+    "spells": "eleventy --quiet && node tools/publish_spells.mjs"
   },
   "engines": {
     "node": ">=18"

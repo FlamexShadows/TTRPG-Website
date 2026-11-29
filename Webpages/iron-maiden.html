@@ -1,12 +1,12 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Iron Maiden</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
@@ -16,20 +16,26 @@
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Iron Maiden</h2>
-            <br>
-            <b>Range:</b> 10 Meters<br>
-            <b>AP Cost:</b> 5<br>
-            <b>Spell Rank:</b> Adept<br>
-            <b>Class:</b> Geomancy<br>
-            <b>Subtype:</b> Metal<br>
-            <b>Requirements:</b> Words of Power, Sigils<br>
-            <b>Duration:</b> 1 Minute<br>
-            <b>Concentration:</b> No<br>
-            <p>The caster bends a creature's own armor against it. A creature within range wearing metal armor must succeed on a Resistance (Body) save or take 4d8 piercing damage as the armor constricts and become Pinned inside it. The target repeats its save at the end of each of its turns, taking 2d8 piercing damage on each failure. This spell has no effect on creatures not wearing metal armor.</p>
-        </div>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>10 Meters</dd></div>
+                <div><dt>AP Cost</dt><dd>5</dd></div>
+                <div><dt>Spell Rank</dt><dd>Adept</dd></div>
+                <div><dt>Class</dt><dd>Geomancy</dd></div>
+                <div><dt>Subtype</dt><dd>Metal</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power, Sigils</dd></div>
+                <div><dt>Duration</dt><dd>1 Minute</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster bends a creature's own armor against it. A creature within range wearing metal armor must succeed on a Resistance (Body) save or take 4d8 piercing damage as the armor constricts. The target repeats its save at the end of each of its turns, taking 2d8 piercing damage on each failure. This spell has no effect on creatures not wearing metal armor.</p>
+
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#geomancy">More Geomancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

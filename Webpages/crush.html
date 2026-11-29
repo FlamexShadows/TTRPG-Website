@@ -1,44 +1,41 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Crush</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Crush</h2>
-            <br>
-            <b>Range:</b>  10 Meters<br>
-            <b>AP Cost:</b>  2<br>
-            <b>Spell Rank:</b>  Adept<br>
-            <b>Class:</b>   Geomancy<br>
-            <b>Subtype:</b>  Metal<br>
-            <b>Requirements:</b>  Sigils, Words of Power<br>
-            <b>Duration:</b>  Instant<br>
-            <b>Concentration:</b>  No<br>
-            <p> The caster targets a piece of metal crushing it temporarily into a small ball. 
-                If used on a creature made of or wearing metal the creature takes 5d6 physical damage and must succeed on a Resistance (Body) save. 
-                On a failure the creature becomes crippled.
-                Creatures made of metal become paralyzed. 
-                The creature may reroll this save at the start of each of its turns on a success taking off its uncrushing it's body or armor and no longer being crippled. 
-                Using Mend Metal to put the armor back to its original state or expand overpower removes crippled condition.
-            Crush has no effect on adamantite.</p>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>10 Meters</dd></div>
+                <div><dt>AP Cost</dt><dd>2</dd></div>
+                <div><dt>Spell Rank</dt><dd>Adept</dd></div>
+                <div><dt>Class</dt><dd>Geomancy</dd></div>
+                <div><dt>Subtype</dt><dd>Metal</dd></div>
+                <div><dt>Requirements</dt><dd>Sigils, Words of Power</dd></div>
+                <div><dt>Duration</dt><dd>Instant</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster targets a piece of metal, crushing it. If used on a creature made of or wearing metal, the creature takes 5d6 physical damage and must succeed on a Resistance (Body) save. On a failure the creature becomes crippled. Creatures made of metal become paralyzed. The creature may reroll this save at the start of each of its turns. Using Mend Metal or Expand restores the metal, ending the spell. Crush has no effect on adamantite.</p>
 
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#geomancy">More Geomancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

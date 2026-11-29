@@ -1,41 +1,41 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Armor of Bones</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Armor of Bones</h2>
-            <br>
-            <b>Range:</b>  20 Meters<br>
-            <b>AP Cost:</b>  2<br>
-            <b>Spell Rank:</b>  Adept<br>
-            <b>Class:</b>  Necromancy<br>
-            <b>Subtype:</b>  Tether<br>
-            <b>Requirements:</b>  Words of Power<br>
-            <b>Duration:</b>  1 Minute<br>
-            <b>Concentration:</b>  No<br>
-            <p> The caster creates armor from corpses from around them coating them in the bones of the dead. 
-                The caster gains physical armor equal to their casting modifier for each creature killed within the hour within range. 
-                Any armor gained from this spell disappears after the duration ends. Armor gained from armor of bones can go over the targets maximum. 
-                This spell cannot be upcast.</p>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>20 Meters</dd></div>
+                <div><dt>AP Cost</dt><dd>2</dd></div>
+                <div><dt>Spell Rank</dt><dd>Adept</dd></div>
+                <div><dt>Class</dt><dd>Necromancy</dd></div>
+                <div><dt>Subtype</dt><dd>Tether</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power</dd></div>
+                <div><dt>Duration</dt><dd>1 Minute</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster creates armor from corpses from around them coating them in the bones of the dead. The caster gains physical armor equal to their casting modifier for each creature killed within the hour within range. Any armor gained from this spell disappears after the duration ends. Armor gained from armor of bones can go over the targets maximum. This spell cannot be upcast.</p>
 
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#necromancy">More Necromancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

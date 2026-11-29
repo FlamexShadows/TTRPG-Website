@@ -1,42 +1,41 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sparks | Brand of Lethargy </title>
+    <title>Sparks | Brand of Lethargy</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Brand of Lethargy</h2>
-            <br>
-            <b>AP Cost:</b> 3<br>
-            <b>Spell Rank:</b> Minor<br>
-            <b>Class:</b> Demonology<br>
-            <b>Subtype:</b> Curse <br>
-            <b>Range:</b> 15 Meters<br>
-            <b>Requirements:</b> Words of Power, Sigils<br>
-            <b>Duration:</b> 1 Minute<br>
-            <b>Concentration:</b> No<br><br>
-            <p>The caster brand a creature within 10 meters of themselves with a rune of exhaustion. 
-                The target must succeed on a Resistance (Body) save become tired for its duration. 
-                The target can repeat its save at the end of each of its turns.
-                Recasting of Brand of Lethargy can be stacked onto the same target.</p>
-        </div>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>15 Meters</dd></div>
+                <div><dt>AP Cost</dt><dd>3</dd></div>
+                <div><dt>Spell Rank</dt><dd>Minor</dd></div>
+                <div><dt>Class</dt><dd>Demonology</dd></div>
+                <div><dt>Subtype</dt><dd>Curse</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power, Sigils</dd></div>
+                <div><dt>Duration</dt><dd>1 Minute</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster brands a creature within 10 meters of themselves with a rune of exhaustion. The target must succeed on a Resistance (Body) save or become tired for its duration. The target can repeat its save at the end of each of its turns. Recasting of Brand of Lethargy can be stacked onto the same target.</p>
+
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#demonology">More Demonology spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>
-
-

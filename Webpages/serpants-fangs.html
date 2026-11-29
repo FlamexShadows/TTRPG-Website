@@ -1,37 +1,41 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Serpent's Fangs</title>
+    <title>Sparks | Serpent&#39;s Fangs</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-         
-            <h2>Serpent's Fangs</h2>
-            <br>
-            <b>AP Cost:</b> 1<br>
-            <b>Spell Rank:</b> Minor<br>
-            <b>Class:</b> Biomancy<br>
-            <b>Subtype:</b> Evolution <br>
-            <b>Range:</b> Self<br>
-            <b>Requirements:</b> Words of Power, Sigils, 1 Mutagen<br>
-            <b>Duration:</b> 1 Hour<br>
-            <b>Concentration:</b> Yes<br><br>
-            <p>The caster grows fangs as a natural weapon they are proficient with that use their casting modifier instead of strength that deal 1d6 Piercing damage. 
-                Any creature bit by the caster must succeed on a Resistance (Body) save or become poisoned for 1 minute. 
-                A creature poisoned by this spell may repeat this save at the end of each of its turns ending the effect on a successful save and becoming immune to the poison for 24 hours. </p>
-        </div></div>
+<div class="main-content">
+        <article class="content-panel spell">
+            <h2>Serpent&#39;s Fangs</h2>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>Self</dd></div>
+                <div><dt>AP Cost</dt><dd>1</dd></div>
+                <div><dt>Spell Rank</dt><dd>Minor</dd></div>
+                <div><dt>Class</dt><dd>Biomancy</dd></div>
+                <div><dt>Subtype</dt><dd>Evolution</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power, Sigils, 1 Mutagen</dd></div>
+                <div><dt>Duration</dt><dd>1 Hour</dd></div>
+                <div><dt>Concentration</dt><dd>Yes</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster grows fangs as a natural weapon they are proficient with that use their casting modifier instead of strength that deal 1d6 Piercing damage. Any creature bit by the caster must succeed on a Resistance (Body) save or become poisoned for 1 minute. A creature poisoned by this spell may repeat this save at the end of each of its turns ending the effect on a successful save and becoming immune to the poison for 24 hours.</p>
+
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#biomancy">More Biomancy spells</a></p>
+        </article>
+    </div>
+
 </body>
 </html>

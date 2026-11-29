@@ -1,41 +1,41 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Watch History</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Watch History</h2>
-            <br>
-            <b>Casting Time:</b> 10 Minutes<br>
-            <b>Spell Rank:</b> Adept<br>
-            <b>Class:</b> Chronomancy<br>
-            <b>Subtype:</b> Time<br>
-            <b>Range:</b> Self<br>
-            <b>Requirements:</b> Words of Power, Crystal ball worth 1000 GP<br>
-            <b>Duration:</b> 1 Minute<br>
-            <b>Concentration:</b> No<br>
-            <p>The caster uses the crystal ball to see through the past. 
-                The caster chooses an object in its possession gaining information about its past. 
-                The object can be a mundane item, magic item or a body part from a creature. 
-                As a result the caster gains 3 pieces of information about the item's past.</p>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>Self</dd></div>
+                <div><dt>Casting Time</dt><dd>10 Minutes</dd></div>
+                <div><dt>Spell Rank</dt><dd>Adept</dd></div>
+                <div><dt>Class</dt><dd>Chronomancy</dd></div>
+                <div><dt>Subtype</dt><dd>Time</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power, Crystal ball worth 1000 GP</dd></div>
+                <div><dt>Duration</dt><dd>1 Minute</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster uses the crystal ball to see through the past. The caster chooses an object in its possession gaining information about its past. The object can be a mundane item, magic item or a body part from a creature. As a result the caster gains 3 pieces of information about the item's past.</p>
 
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#chronomancy">More Chronomancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

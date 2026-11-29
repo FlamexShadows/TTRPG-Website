@@ -48,9 +48,9 @@ Run `npm run build` (or double-click `Build Site.bat`). Eleventy then:
 | `src/spells-complete.njk` | The spell list template. |
 | `src/static/spells-list.css`, `spells-list.js` | Styles and the sidebar highlight for the spell list. The script no longer needs jQuery. |
 | `Webpages/` | Everything not converted yet. Copied as it is. |
-| `tools/retire_old_spell_pages.py` | Checks the built spell pages against the old ones, then moves the old ones to the archive. |
 | `tools/convert_spells.py` | The one-time script that turned the old spell pages into Markdown files. Kept for the record. |
-| `.github/workflows/pages.yml` | The publishing steps GitHub runs on every push. |
+| `tools/publish_spells.mjs` | Copies the built spell pages into `Webpages/`. Run it with `npm run spells`. |
+| `.github/workflows/pages.yml` | Publishes `Webpages/` to GitHub Pages on every push. |
 
 ## Add a spell
 
@@ -79,6 +79,16 @@ Each creature makes an Evasion save or takes 8d6 air damage.
 - Leave a blank line between paragraphs.
 - Add `unlisted: true` to build the page without listing it. Healing Sap has this, because no other page linked to it before.
 
+## See and publish spell changes
+
+Live Server and GitHub Pages both use `Webpages/`. After editing anything in `src/`, run:
+
+```
+npm run spells
+```
+
+It builds the site, then `tools/publish_spells.mjs` copies the spell pages, the spell list, and its CSS and JS into `Webpages/`. Pages for deleted or renamed spells are removed. Don't edit the copied pages: the next run overwrites them. On a new computer, run `npm ci` once first.
+
 ## Change every spell page at once
 
 Edit `src/_includes/layouts/spell.njk` for the markup, or the "SPELL PAGES" section at the bottom of `Webpages/styles.css` for the look. The next build updates all 367 pages.
@@ -92,28 +102,6 @@ Edit `src/_includes/layouts/spell.njk` for the markup, or the "SPELL PAGES" sect
 - Checks spell files for unknown schools, ranks, and damage types.
 
 Rebuild the site after it runs, or leave `Preview Site.bat` open and it rebuilds on its own.
-
-## Retire the old spell pages
-
-The old spell pages are still in `Webpages/`. The build ignores them, so editing them changes nothing. To clean them up:
-
-1. Double-click `Build Site.bat`.
-2. Double-click `Retire Old Spell Pages.bat`. It compares all 367 built pages with the old ones (name, every stat, and the full text) and stops if any differ.
-3. Type `yes`. It moves the old pages and the old spell list to `_archive/pre-eleventy/Webpages/`. Nothing is deleted.
-
-`generate_spells.py` writes old-style pages, so don't use it for spells anymore. Add a Markdown file instead.
-
-## Publishing
-
-On every push, GitHub runs `.github/workflows/pages.yml`:
-
-1. Downloads the repository.
-2. Installs Node.js 22.
-3. Runs `npm ci`, a clean install from `package-lock.json`.
-4. Runs `npm run build`.
-5. Publishes `_site/` to GitHub Pages.
-
-Building on GitHub instead of uploading `_site/` means the published site always matches the source in the repository. This pattern is called **continuous deployment**.
 
 ## Questions an interviewer might ask
 

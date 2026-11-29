@@ -1,12 +1,12 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Wrath of the Tides</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
@@ -16,20 +16,26 @@
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Wrath of the Tides</h2>
-            <br>
-            <b>Range:</b> Sight<br>
-            <b>Casting Time:</b> 1 Minute<br>
-            <b>Spell Rank:</b> Grand<br>
-            <b>Class:</b> Hydromancy<br>
-            <b>Subtype:</b> Water<br>
-            <b>Requirements:</b> Words of Power, Sigils, Water<br>
-            <b>Duration:</b> Instant<br>
-            <b>Concentration:</b> No<br>
-            <p>The caster raises a wall of seawater 20 meters tall and 100 meters wide and sends it crashing forward up to 500 meters. Each creature caught in the wave takes 10d6 bludgeoning damage and is swept up to 20 meters and knocked down; a creature that succeeds on a Resistance (Body) save takes half damage and is not swept. Small structures are destroyed and flames are extinguished. The water drains away over the following minute.</p>
-        </div>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>30 Meters</dd></div>
+                <div><dt>AP Cost</dt><dd>6</dd></div>
+                <div><dt>Spell Rank</dt><dd>Grand</dd></div>
+                <div><dt>Class</dt><dd>Hydromancy</dd></div>
+                <div><dt>Subtype</dt><dd>Water</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power, Sigils, Water</dd></div>
+                <div><dt>Duration</dt><dd>Instant</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster condenses water into a pressurised beam that's 30 meters long and 1 meter wide, able to cut through anything. Any nonmagical object in the path of the spell is destroyed and any creature in its line must succeed on an Evasion save or take 11d12 slashing and 11d12 cold damage.</p>
+
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#hydromancy">More Hydromancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

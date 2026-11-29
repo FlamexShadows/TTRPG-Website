@@ -1,40 +1,41 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Umbral Servant</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Umbral Servant</h2>
-            <br>
-            <b>Range:</b>  Self<br>
-            <b>AP Cost:</b>  10 minutes<br>
-            <b>Spell Rank:</b>  Minor<br>
-            <b>Class:</b>  Tenemancy<br>
-            <b>Subtype:</b>  Umbra<br>
-            <b>Requirements:</b>  Sigils<br>
-            <b>Duration:</b>  1 hour<br>
-            <b>Concentration:</b>  No<br>
-            <p> The caster separates their shadow creating a simulacrum of themselves. 
-                The servant is able to perform simple tasks such as cooking food, washing dishes or doing laundry until the duration of the spell ends. 
-                At the end of the spell's duration the Servant is returned to the casters side potentially leaving any task it was performing unfinished.</p>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>Self</dd></div>
+                <div><dt>AP Cost</dt><dd>10 minutes</dd></div>
+                <div><dt>Spell Rank</dt><dd>Minor</dd></div>
+                <div><dt>Class</dt><dd>Tenemancy</dd></div>
+                <div><dt>Subtype</dt><dd>Umbra</dd></div>
+                <div><dt>Requirements</dt><dd>Sigils</dd></div>
+                <div><dt>Duration</dt><dd>1 hour</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster separates their shadow creating a simulacrum of themselves. The servant is able to perform simple tasks such as cooking food, washing dishes or doing laundry until the duration of the spell ends. At the end of the spell's duration the Servant is returned to the casters side potentially leaving any task it was performing unfinished.</p>
 
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#tenemancy">More Tenemancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

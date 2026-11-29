@@ -1,45 +1,47 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Purge</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Purge</h2>
-            <br>
-            <b>Range:</b>  Touch<br>
-            <b>AP Cost:</b>  4<br>
-            <b>Spell Rank:</b>  Adept<br>
-            <b>Class:</b>  Heavenly<br>
-            <b>Subtype:</b>  Retribution<br>
-            <b>Requirements:</b>  Sigils, Words of Power<br>
-            <b>Duration:</b>  Instant<br>
-            <b>Concentration:</b>  No<br>
-            <p> The caster targets a creature, object, or spell effect it can see. The purge spell can create one of the following effects.<br><br> 
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>Touch</dd></div>
+                <div><dt>AP Cost</dt><dd>4</dd></div>
+                <div><dt>Spell Rank</dt><dd>Adept</dd></div>
+                <div><dt>Class</dt><dd>Heavenly</dd></div>
+                <div><dt>Subtype</dt><dd>Retribution</dd></div>
+                <div><dt>Requirements</dt><dd>Sigils, Words of Power</dd></div>
+                <div><dt>Duration</dt><dd>Instant</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster targets a creature, object, or spell effect it can see. The purge spell can create one of the following effects.</p>
+<p>Burden of Sins<br>
+If the target is a creature and is evil-aligned it must succeed on a Resistance (Mind) save or become paralyzed for 1 minute.</p>
+<p>Exorcise<br>
+The caster forces a creature causing the Possessed condition to succeed a Resistance (Mind) save or be forcefully removed from the creature they inhabit.</p>
+<p>Dispel Magic <br>
+The caster targets an ongoing magical effect. If the target is an item that is not an artifact or relic any ongoing effect it produced ends. If it is a spell that is the same level or lower than the purge the spell ends.</p>
 
-                Burden of Sins<br> If the target is a creature and is evil-aligned it must succeed on a Resistance (Mind) save or become paralyzed for 1 minute. <br><br> 
-
-                Exorcise<br> The caster forces a creature causing the Possessed condition to succeed a Resistance (Mind) save or be forcefully removed from the creature they inhabit. <br><br> 
-                
-                Dispel Magic <br> The caster targets an ongoing magical effect. If the target is an item that is not an artifact or relic any ongoing effect it produced ends. 
-                If it is a spell that is the same level or lower than the purge the spell ends.</p>
-
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#heavenly">More Heavenly spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

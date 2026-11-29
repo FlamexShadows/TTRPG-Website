@@ -1,49 +1,53 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Planar Rift</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Planar Rift</h2>
-            <br>
-            <b>Casting Time:</b> 1 Minute<br>
-            <b>Spell Rank:</b> Major<br>
-            <b>Class:</b> Chronomancy<br>
-            <b>Subtype:</b> Dimension<br>
-            <b>Range:</b> 10 Meters<br>
-            <b>Requirements:</b> Words of Power, Material listed below worth 10,000 GP<br>
-            <b>Duration:</b> 1 Minute<br>
-            <b>Concentration:</b> No<br><br>
-            <p>The caster creates a rift connecting two planes together, allowing travel between the two worlds. 
-                The rift appears as a 1-meter-long bright orange crack in the air that emits a hymn with a sound that correlates with the plane it connects to on the other side. 
-                The portal is a two-way portal and appears at a random place in the other world.</p>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>10 Meters</dd></div>
+                <div><dt>Casting Time</dt><dd>1 Minute</dd></div>
+                <div><dt>Spell Rank</dt><dd>Major</dd></div>
+                <div><dt>Class</dt><dd>Chronomancy</dd></div>
+                <div><dt>Subtype</dt><dd>Dimension</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power, Material listed below worth 10,000 GP</dd></div>
+                <div><dt>Duration</dt><dd>1 Minute</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<div class="spell-text-html">
+<p>The caster creates a rift connecting two planes together, allowing travel between the two worlds.
+The rift appears as a 1-meter-long bright orange crack in the air that emits a hymn with a sound that correlates with the plane it connects to on the other side.
+The portal is a two-way portal and appears at a random place in the other world.</p>
+<h3>Material Requirements</h3>
+<ul>
+<li>Border World: Etherstone</li>
+<li>7 Heavens: Halo Crystals</li>
+<li>Underworld: Hellstone</li>
+<li>Spirit World: Luminite</li>
+<li>Empty: Emoulitatie</li>
+</ul>
+</div>
 
-            <h3>Material Requirements</h3> 
-            <ul>
-                <li>Border World: Etherstone</li>
-                <li>7 Heavens: Halo Crystals</li>
-                <li>Underworld: Hellstone</li>
-                <li>Spirit World: Luminite</li>
-                <li>Empty: Emoulitatie</li>
-            </ul>
-
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#chronomancy">More Chronomancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

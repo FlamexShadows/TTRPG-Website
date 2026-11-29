@@ -1,38 +1,41 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Static Charge</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Static Charge</h2>
-            <br>
-            <b>Range:</b>  Touch<br>
-            <b>AP Cost:</b>  2<br>
-            <b>Spell Rank:</b>  Adept<br>
-            <b>Class:</b>  Aeromancy<br>
-            <b>Subtype:</b>  Lightning<br>
-            <b>Requirements:</b>  Words of Power<br>
-            <b>Duration:</b>  1 Hour<br>
-            <b>Concentration:</b>  No<br>
-            <p> The caster touches a target creating a static charge on it causing it to be filled with electricity. The creature becomes hastened and deals an additional 1d6 air damage on melee attacks.</p>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>Touch</dd></div>
+                <div><dt>AP Cost</dt><dd>2</dd></div>
+                <div><dt>Spell Rank</dt><dd>Adept</dd></div>
+                <div><dt>Class</dt><dd>Aeromancy</dd></div>
+                <div><dt>Subtype</dt><dd>Lightning</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power</dd></div>
+                <div><dt>Duration</dt><dd>1 Hour</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster touches a target creating a static charge on it causing it to be filled with electricity. The creature becomes hastened and deals an additional 1d6 air damage on melee attacks.</p>
 
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#aeromancy">More Aeromancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

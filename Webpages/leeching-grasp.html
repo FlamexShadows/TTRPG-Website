@@ -1,42 +1,41 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Leeching Grasp</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Leeching Grasp</h2>
-            <br>
-            <b>Range:</b>  10 Meters<br>
-            <b>AP Cost:</b>  2<br>
-            <b>Spell Rank:</b>  Adept<br>
-            <b>Class:</b>  Otherworldly<br>
-            <b>Subtype:</b>  Entropy<br>
-            <b>Requirements:</b>  Sigils<br>
-            <b>Duration:</b>  Instant<br>
-            <b>Concentration:</b>  No<br>
-            <p> One of the casters' appendages briefly turns into a spectral festering mass of flesh that strikes an opponent in range. 
-                The caster must make a spell attack roll. If the attack hits the target, the creature takes 2d6 poison plus 1d6 magic damage. 
-                The caster is healed for the amount of magic damage dealt to the creature. 
-                If the creature has no magical armor, it must make a Resistance (Body) save. 
-                On a failure the creature becomes cursed.</p>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>10 Meters</dd></div>
+                <div><dt>AP Cost</dt><dd>2</dd></div>
+                <div><dt>Spell Rank</dt><dd>Adept</dd></div>
+                <div><dt>Class</dt><dd>Otherworldly</dd></div>
+                <div><dt>Subtype</dt><dd>Entropy</dd></div>
+                <div><dt>Requirements</dt><dd>Sigils</dd></div>
+                <div><dt>Duration</dt><dd>Instant</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>One of the casters' appendages briefly turns into a spectral festering mass of flesh that strikes an opponent in range. The caster must make a spell attack roll. If the attack hits the target, the creature takes 2d6 poison plus 1d6 magic damage. The caster is healed for the amount of magic damage dealt to the creature. If the creature has no magical armor, it must make a Resistance (Body) save. On a failure the creature becomes cursed.</p>
 
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#otherworldly">More Otherworldly spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

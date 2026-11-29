@@ -390,6 +390,32 @@
     white-space: nowrap;
 }
 
+/* the bookplate leaves the screen with the cover on narrow windows, and the static tome has no cover:
+   the title page carries the signature there instead */
+.tome-owner {
+    display: none;
+    margin: calc(var(--bw) * 0.02) 0 0;
+    text-align: center;
+    font-style: italic;
+    font-size: calc(var(--bw) * 0.038);
+    color: var(--ink-sepia);
+}
+.tome-owner span {
+    font-family: 'Great Vibes', 'Segoe Script', 'Brush Script MT', cursive;
+    font-style: normal;
+    font-size: 1.7em;
+    line-height: 1;
+    color: #1f2a4d;
+}
+.tome.is-static .tome-owner,
+.tome:not(.is-live) .tome-owner { display: block; }
+.tome.is-static .tome-folio,
+.tome:not(.is-live) .tome-folio { display: none; }
+@media (max-width: 819.98px) {
+    .tome-owner { display: block; }
+    .tome .tome-folio { display: none; }
+}
+
 /* ---------------------------------------------------------------- strap, clasp, ribbon */
 .tome-strap {
     position: absolute;

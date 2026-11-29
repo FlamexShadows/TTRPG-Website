@@ -1,12 +1,12 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Heartwood Sanctum</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
@@ -16,20 +16,26 @@
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Heartwood Sanctum</h2>
-            <br>
-            <b>Range:</b> Touch<br>
-            <b>AP Cost:</b> 6<br>
-            <b>Spell Rank:</b> Major<br>
-            <b>Class:</b> Nature<br>
-            <b>Subtype:</b> Nurture<br>
-            <b>Requirements:</b> Words of Power, Sigils<br>
-            <b>Duration:</b> 8 Hours<br>
-            <b>Concentration:</b> No<br>
-            <p>The caster touches a living tree of large size or greater, and its trunk opens into a hidden hollow that can shelter up to 8 creatures. The entrance seals behind those who enter and cannot be found without magic. Creatures resting within the sanctum recover twice the health they normally would.</p>
-        </div>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>Touch</dd></div>
+                <div><dt>AP Cost</dt><dd>6</dd></div>
+                <div><dt>Spell Rank</dt><dd>Major</dd></div>
+                <div><dt>Class</dt><dd>Nature</dd></div>
+                <div><dt>Subtype</dt><dd>Nurture</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power, Sigils</dd></div>
+                <div><dt>Duration</dt><dd>8 Hours</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster touches a living tree of large size or greater, and its trunk opens into a hidden hollow that can shelter up to 8 creatures. The entrance seals behind those who enter and cannot be found without magic. Creatures resting within the sanctum recover twice the health they normally would.</p>
+
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#nature">More Nature spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

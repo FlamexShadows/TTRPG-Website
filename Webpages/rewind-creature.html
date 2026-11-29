@@ -1,42 +1,41 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Rewind Creature</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Rewind Creature</h2>
-            <br>
-            <b>Range:</b>  20 Meters<br>
-            <b>AP Cost:</b>  6<br>
-            <b>Spell Rank:</b>  Grand<br>
-            <b>Class:</b>  Chronomancy<br>
-            <b>Subtype:</b>  Time<br>
-            <b>Requirements:</b>  Words of Power<br>
-            <b>Duration:</b>  Instant<br>
-            <b>Concentration:</b>  No<br>
-            <p> The caster rewinds time on a creature. 
-                Any creature that has spent mana, stamina or taken damage in its last turn has it reset to before they took their turn. 
-                A creature with any effects or spells on it also has them reset and continues to have them on their turn. 
-                If the creature is unwilling to receive this spell it must succeed on a Resistance (Mind) save. 
-                Casting Rewind Time costs an additional 25 Mana.</p>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>20 Meters</dd></div>
+                <div><dt>AP Cost</dt><dd>6</dd></div>
+                <div><dt>Spell Rank</dt><dd>Grand</dd></div>
+                <div><dt>Class</dt><dd>Chronomancy</dd></div>
+                <div><dt>Subtype</dt><dd>Time</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power</dd></div>
+                <div><dt>Duration</dt><dd>Instant</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster rewinds time on a creature. Any mana, stamina, conditions, spells, maneuvers, or taken damage in its last turn is reset. If the creature is unwilling to receive this spell it must succeed on a Resistance (Mind) save. Casting Rewind Creature costs an additional 25 Mana.</p>
 
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#chronomancy">More Chronomancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

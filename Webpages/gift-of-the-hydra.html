@@ -1,41 +1,41 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sparks | Gift of the Hydra</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Gift of the Hydra</h2>
-            <br>
-            <b>Range:</b>  Self<br>
-            <b>AP Cost:</b>  6<br>
-            <b>Spell Rank:</b>  Adept<br>
-            <b>Class:</b>  Biomancy<br>
-            <b>Subtype:</b>  Evolution<br>
-            <b>Requirements:</b>  Words of Power, 5 Mutagen<br>
-            <b>Duration:</b>  1 Minute<br>
-            <b>Concentration:</b>  Yes<br>
-            <p> The caster grants themselves the resilience of a hydra. 
-                The caster becomes immune to death effects from losing limbs or organs. 
-                In addition, the caster regains 10 health at the start of each of their turns. 
-                The effects of this spell are halted if the caster takes fire damage or begins corroding until the end of its next turn.</p>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>Self</dd></div>
+                <div><dt>AP Cost</dt><dd>6</dd></div>
+                <div><dt>Spell Rank</dt><dd>Adept</dd></div>
+                <div><dt>Class</dt><dd>Biomancy</dd></div>
+                <div><dt>Subtype</dt><dd>Evolution</dd></div>
+                <div><dt>Requirements</dt><dd>Words of Power, 5 Mutagen</dd></div>
+                <div><dt>Duration</dt><dd>1 Minute</dd></div>
+                <div><dt>Concentration</dt><dd>Yes</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster grants themselves the resilience of a hydra. The caster becomes immune to death effects from losing limbs or organs. In addition, the caster regains 10 health at the start of each of their turns. The effects of this spell are halted if the caster takes fire damage or begins corroding until the end of its next turn.</p>
 
-        </div>
+            </div>
+            <p class="spell-back"><a href="spells-complete.html#biomancy">More Biomancy spells</a></p>
+        </article>
     </div>
+
 </body>
 </html>

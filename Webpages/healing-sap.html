@@ -1,38 +1,40 @@
 <!DOCTYPE html>
+<!-- Built from src/ by npm run spells. Edit src/, not this file. -->
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sparks | Healing Touch</title>
+    <title>Sparks | Healing Sap</title>
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
-    <link rel="stylesheet" type="text/css" href="styles.css"/>
-    
+    <link rel="stylesheet" type="text/css" href="styles.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script>
         $(function(){
-            $("#header-placeholder").load("a-header.html"); 
+            $("#header-placeholder").load("a-header.html");
         });
     </script>
 </head>
 <body>
     <div id="header-placeholder"></div>
-    <div class="main-content">
-        <div class="content-panel">
-
+<div class="main-content">
+        <article class="content-panel spell">
             <h2>Healing Sap</h2>
-            <br>
-            <b>Range:</b>  Touch<br>
-            <b>Casting Time:</b>  10 Minutes<br>
-            <b>Spell Rank:</b>  Adept<br>
-            <b>Class:</b>  Nature<br>
-            <b>Subtype:</b>  Protection<br>
-            <b>Requirements:</b>  Sigils, Herbs worth 50 GP<br>
-            <b>Duration:</b>  10 Minutes<br>
-            <b>Concentration:</b>  No<br>
-            <p> The caster mixes together a healing paste of herbs. The paste lasts for 24 hours, and each casting of the spell creates enough of a dosage to treat 10 Tiny creatures, 5 Small creatures, 2 Medium Creatures or 1 Giant or larger creature. Applying the Paste takes 1 minute. After the application, the creature regenerates 1d4 health at the start of each of its turns.</p>
+            <dl class="stat-block">
+                <div><dt>Range</dt><dd>Touch</dd></div>
+                <div><dt>Casting Time</dt><dd>10 Minutes</dd></div>
+                <div><dt>Spell Rank</dt><dd>Adept</dd></div>
+                <div><dt>Class</dt><dd>Nature</dd></div>
+                <div><dt>Subtype</dt><dd>Protection</dd></div>
+                <div><dt>Requirements</dt><dd>Sigils, Herbs worth 50 GP</dd></div>
+                <div><dt>Duration</dt><dd>10 Minutes</dd></div>
+                <div><dt>Concentration</dt><dd>No</dd></div>
+            </dl>
+            <div class="spell-text">
+<p>The caster mixes together a healing paste of herbs. The paste lasts for 24 hours, and each casting of the spell creates enough of a dosage to treat 10 Tiny creatures, 5 Small creatures, 2 Medium Creatures or 1 Giant or larger creature. Applying the Paste takes 1 minute. After the application, the creature regenerates 1d4 health at the start of each of its turns.</p>
 
-        </div>
+            </div>
+        </article>
     </div>
+
 </body>
 </html>
