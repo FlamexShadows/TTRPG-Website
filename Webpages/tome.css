@@ -380,9 +380,14 @@
 }
 .tome-plate-line {
     display: block;
-    height: calc(var(--bw) * 0.06);
+    margin: calc(var(--bw) * 0.015) 4% 0;
     border-bottom: 1px solid rgba(90, 60, 30, 0.6);
-    margin: 0 8%;
+    /* the owner's signature */
+    font-family: 'Great Vibes', 'Segoe Script', 'Brush Script MT', cursive;
+    font-size: calc(var(--bw) * 0.085);
+    line-height: 1.15;
+    color: #1f2a4d;
+    white-space: nowrap;
 }
 
 /* ---------------------------------------------------------------- strap, clasp, ribbon */
