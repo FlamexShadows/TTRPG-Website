@@ -92,7 +92,44 @@
                     if(d !== parent) d.classList.remove('active');
                 });
                 parent.classList.toggle('active');
+                fitDropdown(parent);
             });
+        });
+
+        // Keep an open dropdown inside the screen: on narrow screens the leftmost tab's
+        // menu (anchored to the tab's right edge) would otherwise run off the left side.
+        function fitDropdown(d){
+            var menu = d.querySelector('.dropdown-content');
+            if (!menu) return;
+            menu.style.right = '';
+            menu.style.maxWidth = '';
+            menu.style.minWidth = '';
+            menu.style.boxSizing = '';
+            var r = menu.getBoundingClientRect();
+            if (!r.width) return; // closed
+            var pad = 8, vw = document.documentElement.clientWidth;
+            // Border-box so these widths include the menu's borders and padding.
+            var avail = Math.max(0, vw - pad * 2);
+            var cs = getComputedStyle(menu);
+            var cssMin = (parseFloat(cs.minWidth) || 0) +
+                (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.borderRightWidth) || 0) +
+                (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+            menu.style.boxSizing = 'border-box';
+            menu.style.maxWidth = avail + 'px';
+            // Keep the stylesheet's minimum (250px, 200px on phones) unless the screen is narrower.
+            menu.style.minWidth = Math.min(cssMin, avail) + 'px';
+            r = menu.getBoundingClientRect();
+            var shift = 0;
+            if (r.left < pad) shift = pad - r.left;
+            else if (r.right > vw - pad) shift = (vw - pad) - r.right;
+            if (shift) menu.style.right = (-shift) + 'px';
+        }
+        header.querySelectorAll('.dropdown').forEach(function(d){
+            d.addEventListener('mouseenter', function(){ fitDropdown(d); });
+            d.addEventListener('focusin', function(){ fitDropdown(d); });
+        });
+        window.addEventListener('resize', function(){
+            header.querySelectorAll('.dropdown').forEach(fitDropdown);
         });
         document.addEventListener('click', function(e){
             if(!e.target.closest('.dropdown')){
