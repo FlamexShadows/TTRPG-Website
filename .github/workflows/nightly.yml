@@ -1,0 +1,81 @@
+# .github/workflows/nightly.yml
+name: Nightly live checks
+
+on:
+  schedule:
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LIVE_URL: ${{ vars.LIVE_URL || 'https://flamexshadows.github.io/TTRPG-Website/' }}
+
+jobs:
+  external-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --config lychee.toml --root-dir ${{ github.workspace }}/_site '_site/**/*.html'
+
+  e2e-live:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [chromium, firefox, webkit, phone]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps
+      - name: Run Playwright E2E against live site
+        run: |
+          BASE="${LIVE_URL%/}/"
+          BASE_URL="$BASE" PLAYWRIGHT_BASE_URL="$BASE" npx playwright test --project=${{ matrix.project }}
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-playwright-report-${{ matrix.project }}
+          path: playwright-report
+
+  lighthouse-live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Run Lighthouse CI on live site
+        run: |
+          BASE="${LIVE_URL%/}/"
+          npx lhci collect \
+            --numberOfRuns=3 \
+            --settings.preset=desktop \
+            --url="${BASE}index.html" \
+            --url="${BASE}character-sheet.html" \
+            --url="${BASE}shops.html" \
+            --url="${BASE}general-store.html" \
+            --url="${BASE}spells-complete.html" \
+            --url="${BASE}fireball.html"
+          npx lhci assert --config=tests/perf/lighthouserc.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-lighthouse-report
+          path: .lighthouseci
+          retention-days: 90

@@ -4208,7 +4208,11 @@
         roster = r; Object.values(roster.chars).forEach(upgradeChar);
         roster.active = roster.chars[keep] ? keep : roster.order[0];
         fillInputs(); update(true);
-        toast('Updated with your latest shop purchases.');
+        // update() schedules a save. Saving here would stamp a new time, write the roster
+        // back, and set off this same event in the other tab, so two open sheets would
+        // keep re-saving each other forever. The data came from storage, so skip the save.
+        clearTimeout(saveTimer);
+        toast('Updated with changes from another tab.');
       } catch (err) { /* ignore a half-written value */ }
     });
     window.addEventListener('scroll', () => { if (!$('#cs-pop').hidden) hidePop(); }, { passive: true });
@@ -4237,7 +4241,24 @@
     }
   }
   // Exposed for tests and for GMs who want to inspect a sheet in the console.
-  window.SparksSheet = { compute: () => compute(char()), char: () => char(), roster: () => roster, levelFromXp, modOf, magicOf, magicTitle, openForge, update };
+  window.SparksSheet = {
+    compute: () => compute(char()),
+    char: () => char(),
+    roster: () => roster,
+    levelFromXp,
+    modOf,
+    magicOf,
+    magicTitle,
+    openForge,
+    update,
+    parseFx,
+    compileFx,
+    parseDice,
+    rollDice,
+    weaponCalc,
+    upgradeChar,
+    migrateOld,
+  };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();

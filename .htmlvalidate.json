@@ -1,0 +1,16 @@
+{
+  "extends": ["html-validate:recommended"],
+  "rules": {
+    "attr-delimiter": "off",
+    "attribute-allowed-values": "off",
+    "close-order": "off",
+    "element-permitted-content": "off",
+    "no-implicit-close": "off",
+    "no-inline-style": "off",
+    "no-raw-characters": "off",
+    "no-trailing-whitespace": "off",
+    "prefer-native-element": "off",
+    "prefer-tbody": "off",
+    "void-style": "off"
+  }
+}

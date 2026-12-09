@@ -7,12 +7,28 @@
   "scripts": {
     "start": "eleventy --serve",
     "build": "eleventy",
-    "spells": "eleventy --quiet && node tools/publish_spells.mjs"
+    "spells": "eleventy --quiet && node tools/publish_spells.mjs",
+    "serve:site": "npx http-server _site -p 8080 -s",
+    "lint:html": "html-validate \"_site/**/*.html\"",
+    "lint:links": "lychee --offline \"_site/**/*.html\"",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration",
+    "test:e2e": "playwright test --project=chromium --project=firefox --project=webkit --project=phone",
+    "test:perf": "lhci autorun --config=tests/perf/lighthouserc.cjs",
+    "test": "npm run test:unit && npm run build && npm run test:integration && npm run test:e2e"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.8"
+    "@11ty/eleventy": "^3.1.8",
+    "@axe-core/playwright": "^4.10.0",
+    "@lhci/cli": "^0.14.0",
+    "@playwright/test": "^1.50.0",
+    "@vitest/coverage-v8": "^3.2.7",
+    "html-validate": "^9.0.0",
+    "http-server": "^14.1.1",
+    "jsdom": "^26.0.0",
+    "vitest": "^3.0.0"
   }
 }

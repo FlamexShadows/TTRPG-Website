@@ -1,0 +1,29 @@
+# Link checker configuration for Sparks of Dynasty
+# Used by CI (offline) and nightly external link checks.
+
+# Retry transient network failures and rate limits.
+max_retries = 3
+retry_wait_time = 2
+timeout = 20
+
+# Follow redirects and accept standard success codes.
+max_redirects = 5
+accept = ["200..=299"]
+
+# Ignore local/loopback URLs during external checks.
+exclude_loopback = true
+
+# Identify as a standard browser-compatible agent to reduce false 403s.
+user_agent = "Mozilla/5.0 (compatible; lychee-link-checker/1.0)"
+
+# Exclude non-HTTP schemes and sites that rate-limit or block CI runners.
+exclude = [
+  "^mailto:",
+  "^tel:",
+  "^javascript:",
+  "^https?://(127\\.0\\.0\\.1|localhost)(:\\d+)?/",
+  "^https?://(www\\.)?(twitter|x)\\.com/",
+  "^https?://(www\\.)?linkedin\\.com/",
+  "^https?://(www\\.)?reddit\\.com/",
+  "^https?://discord\\.gg/",
+]

@@ -1,6 +1,7 @@
 # Eleventy: installed packages and the built site. Both rebuild from the source.
 node_modules/
 _site/
+coverage/
 
 # Python caches
 __pycache__/
@@ -24,3 +25,6 @@ desktop.ini
 # Sparks Basic Rules.docx
 # Sparks (New).xlsx
 # Shops.xlsx
+
+# Lighthouse CI run output
+.lighthouseci/

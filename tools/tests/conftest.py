@@ -10,7 +10,6 @@ import threading
 from pathlib import Path
 
 import pytest
-from playwright.sync_api import sync_playwright
 
 SHEET_DIR = Path(os.environ.get("SHEET_DIR", Path(__file__).resolve().parents[2] / "Webpages"))
 CHROME = os.environ.get("CHROME", "/usr/bin/google-chrome")
@@ -31,6 +30,8 @@ def base_url():
 
 @pytest.fixture(scope="session")
 def browser():
+    from playwright.sync_api import sync_playwright
+
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=CHROME)
         yield b

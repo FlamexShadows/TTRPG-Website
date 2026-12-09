@@ -358,4 +358,5 @@
   if (id === 'hub') renderHub(); else if (SHOP[id]) renderShop(SHOP[id]); else app.innerHTML = '<p>Shop not found.</p>';
   renderList();
   renderBuyer();
+  window.SparksShops = { kindOf, applyPurchase, listTotals, slug, gp, esc };
 })();

@@ -1,0 +1,10 @@
+{
+  "unit": "bytes",
+  "files": {
+    "character-sheet-data.js": 327680,
+    "character-sheet.js": 348160,
+    "shops-data.js": 276480,
+    "styles.css": 61440
+  },
+  "maxHtmlPageBytes": 102400
+}
