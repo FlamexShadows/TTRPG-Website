@@ -21,6 +21,10 @@
 <body class="home">
     <!-- THE CLOSED TOME: scroll (or tap the cover) to unbuckle the clasp and open the book. tome.css + tome.js -->
     <section class="tome" id="tome" aria-label="Sparks of Dynasty">
+        <!-- Switch to the scroll layout before the first paint. Waiting for tome.js (deferred)
+             let the static layout show first, then jump: a big layout shift. tome.js still
+             handles the rest and keeps the static layout for reduced motion. -->
+        <script>(function () { var m = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)'); if (!(m && m.matches)) document.getElementById('tome').classList.add('is-live'); })();</script>
         <div class="tome-stage">
             <div class="tome-book">
                 <div class="tome-back" aria-hidden="true"></div>
