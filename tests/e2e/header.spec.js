@@ -38,7 +38,7 @@ test.describe("Shared header", () => {
     expect(hrefs.length).toBeGreaterThan(0);
 
     for (const href of hrefs) {
-      const res = await request.get(`/${href}`);
+      const res = await request.get(href);
       expect(res.status(), `Expected 200 for ${href}`).toBe(200);
     }
   });
